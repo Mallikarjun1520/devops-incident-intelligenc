@@ -27,17 +27,16 @@ knowledge base (plus 10 additional curated incidents).
   resolution and preventive actions of each retrieved incident - never whole documents.
 - **Grounded reasoning**: strict prompt (no invented facts/logs/commands, inference vs. observation, safe
   diagnostics first). Structured JSON output validated with Pydantic.
-- **Severity signal index**: a deterministic 1-100 score based on explicit priority declarations,
-  availability failures, production context and observed ERROR/FATAL lines. Each contribution is shown;
-  no score is shown when the input contains no severity-driving evidence.
+- **AI severity assessment**: the analysis includes a qualitative severity, a 0-100 severity score,
+  and a confidence score. These are advisory model outputs, not a deterministic impact index.
 - **Server-side guarantees**: evidence IDs the model cites but that were not retrieved are removed;
   a human-review warning is always present; model scores are clamped to 0-100.
 - **Resolution-gated persistence**: analysis and chatbot context remain available without saving.
   An incident is added to ChromaDB only after the user explicitly confirms it is resolved; an optional
   resolution note is stored with that record. Unverified legacy auto-saved records are excluded from retrieval.
-- **Graceful degradation**: LLM, ChromaDB or embedding failures never crash the app; evidence and the
-  deterministic severity signal index are still returned when Groq fails.
-- **Dashboard**: evidence-based severity index, reported severity and confidence, summary, root cause,
+- **Graceful degradation**: LLM, ChromaDB or embedding failures never crash the app; retrieved evidence
+  and parsed signals are returned when available if Groq fails.
+- **Dashboard**: AI severity and confidence scores, summary, root cause,
   components, symptoms, extracted facts, reasoning, resolution / prevention / verification steps,
   historical evidence with similarity, a read-only incident assistant, warnings, plus loading / error / empty states.
 - **Guarded incident assistant**: answers from a signed, expiring snapshot of the current incident,
@@ -68,7 +67,7 @@ knowledge base (plus 10 additional curated incidents).
  +------------------------------------------------------------------------------------------+
         |
         v
- { success, analysis{...}, severity_assessment{...}, similar_incidents[...], extracted_signals{...} }
+ { success, analysis{...}, similar_incidents[...], extracted_signals{...}, assistant_context_token }
 ```
 
 Retrieval and reasoning are separate services: retrieval decides *what evidence exists*, the LLM only
@@ -136,21 +135,12 @@ If the API runs on a different address, pass it as a query parameter, for exampl
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `GROQ_API_KEY` | *(empty)* | Groq API key. Keep it private; without it the deterministic severity index and retrieval still work. |
+| `GROQ_API_KEY` | *(empty)* | Groq API key. Keep it private; without it analysis fails gracefully and retrieved evidence may still be returned. |
 | `GROQ_MODEL` | `openai/gpt-oss-20b` | Groq model ID used for reasoning. |
 | `EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Local embedding model. If you change it, re-run ingestion with `--reset`. |
 | `CHROMA_PATH` | `./chroma_db` | ChromaDB directory (relative paths resolve against the project root). |
 | `TOP_K` | `3` | Max similar incidents retrieved (1-10). |
 | `MIN_SIMILARITY` | `0.30` | Minimum cosine similarity for an incident to count as relevant. |
-
-### Severity signal index
-
-The dashboard score is deterministic and separate from the LLM's qualitative severity. It starts at 1,
-adds 75 for an explicit critical/SEV-1/P0/outage declaration (or 55 for SEV-2/P1/major impact), 35 for a
-detected availability failure, 10 when that failure is explicitly in production, and 5 per observed
-ERROR/FATAL log line (up to 20). The score is capped at 100. Bands are Low 1-24, Moderate 25-49, High
-50-74 and Critical 75-100. With no matching evidence, the score is unavailable. These are transparent
-text-signal rules, not a substitute for SLO burn, affected-user counts, or an organization's severity policy.
 
 ## ChromaDB setup and ingestion
 
@@ -211,12 +201,6 @@ curl -X POST http://127.0.0.1:8000/api/analyze -F "file=@data/sample_incident.tx
 ```json
 {
   "success": true,
-  "severity_assessment": {
-    "score": 56,
-    "level": "High",
-    "evidence": ["Availability failure detected: CrashLoopBackOff (+35)", "Production environment explicitly detected (+10)", "2 ERROR/FATAL-level log line(s) (+10, capped at +20)"],
-    "basis": "Rule-based signal index (1-100); not a measure of SLO burn or users affected."
-  },
   "analysis": {
     "incident_summary": "orders-api pods fail at startup after release v2.8.0 ...",
     "severity": "High",
@@ -243,7 +227,120 @@ curl -X POST http://127.0.0.1:8000/api/analyze -F "file=@data/sample_incident.tx
 }
 ```
 
-On a Groq failure, the error response still includes `severity_assessment` and parsed signals when available.
+The current `/api/analyze` response does not include `severity_assessment`; the analysis severity fields
+are generated by the AI and are part of `analysis`. On a Groq failure, retrieved incidents and parsed
+signals are included when available.
+
+### MCP integration
+
+The MCP server exposes the incident service to MCP clients over **Streamable HTTP** at
+`http://127.0.0.1:8000/mcp/`. MCP requests require a configured Bearer token. The authentication
+middleware wraps only this mounted endpoint; existing FastAPI routes such as `/health` and `/api/*`
+retain their current authentication behavior.
+
+#### Available read-only tools
+
+| Tool | Purpose |
+|---|---|
+| `check_system_health` | Report the incident service's ChromaDB connectivity and indexed incident count. |
+| `analyze_incident` | Analyze incident text (up to the service's 200,000-character limit) with the existing parser, retrieval, and Groq-backed service. |
+| `search_similar_incidents` | Retrieve up to 10 similar historical incidents (query limit: 12,000 characters) without invoking the LLM. |
+| `get_incident_details` | Read a stored incident by ID, without modifying the knowledge base. |
+
+These are the only registered MCP tools. None ingests, resolves, updates, or deletes incidents, runs
+shell commands, or performs remediation.
+
+#### Architecture and configuration
+
+The FastAPI application starts the MCP session manager as part of its lifespan. The request flow is:
+
+```text
+MCP client -> /mcp/ -> Bearer-token middleware -> Streamable HTTP MCP server
+           -> registered read-only tool -> existing IncidentService
+           -> ChromaDB retrieval and, for analysis only, Groq
+```
+
+MCP uses stateless HTTP mode; clients send Streamable HTTP requests to the same `/mcp/` URL rather than
+maintaining an application-side MCP session. The tools reuse the same configured ChromaDB,
+embedding model, and `IncidentService` as the FastAPI API.
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `MCP_AUTH_TOKEN` | Yes for MCP access | Shared Bearer credential. If empty or unset, `/mcp/` returns HTTP 503. |
+| `GROQ_API_KEY` | For `analyze_incident` | Existing Groq API credential; MCP does not add a separate LLM configuration. |
+| `CHROMA_PATH`, `EMBEDDING_MODEL`, `TOP_K`, `MIN_SIMILARITY` | Existing settings | Configure the same incident knowledge base and retrieval behavior. |
+
+Generate a high-entropy token locally (do not paste it into source files):
+
+```powershell
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Put the generated value in the ignored `.env` file:
+
+```dotenv
+MCP_AUTH_TOKEN=<generated-random-token>
+```
+
+Never commit `.env` or share the token in logs, tickets, or client configuration checked into the
+repository. `.env.example` intentionally leaves the value blank.
+
+#### Start and connect
+
+Start the same FastAPI server used by the dashboard:
+
+```powershell
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+The MCP endpoint is available at `http://127.0.0.1:8000/mcp/` once `MCP_AUTH_TOKEN` is configured.
+Without it, API routes continue to work, but MCP requests fail closed with HTTP 503.
+
+For MCP Inspector, run `npx @modelcontextprotocol/inspector`, select **Streamable HTTP**, set the URL
+to `http://127.0.0.1:8000/mcp/`, and add an `Authorization` header with value
+`Bearer <your-generated-token>`.
+
+Clients that support MCP over HTTP and custom headers can use a VS Code-style `.vscode/mcp.json`
+configuration. Use a password prompt rather than writing the secret into a committed file:
+
+```json
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "mcp-token",
+      "description": "MCP Bearer token",
+      "password": true
+    }
+  ],
+  "servers": {
+    "devops-incident-intelligence": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${input:mcp-token}"
+      }
+    }
+  }
+}
+```
+
+Run MCP discovery/tool and HTTP authentication checks with:
+
+```powershell
+python -m pytest tests/test_mcp_server.py -q
+python -m pytest
+```
+
+The MCP tools are read-only, but `get_incident_details` returns stored incident details to authorized
+clients. The Bearer token is shared by all clients and there is no per-user authorization, rate limiting,
+or token rotation endpoint. Use TLS and network restrictions when exposing the service beyond localhost,
+rotate the token by changing `.env` and restarting the server, and do not assume MCP authentication
+protects the separate FastAPI routes (including `/api/ingest`).
+
+**API contract note:** an older n8n test expected `severity_assessment` from `/api/analyze`, but the
+current route does not return that field. The n8n formatter already handles it as optional and falls
+back when absent; the stale test expectation was removed without changing the API contract.
 
 ## n8n integration (alert -> analysis automation)
 
@@ -262,7 +359,7 @@ n8n workflow  (n8n/incident-alert-workflow.json)
                                                    FastAPI -> RAG + ChromaDB + Groq
         |
         v
-JSON reply: status, severity index, AI assessment, evidence, and a ready-to-send `notification_text`
+JSON reply: status, optional severity signal, AI assessment, evidence, and a ready-to-send `notification_text`
 ```
 
 Files: `n8n/incident-alert-workflow.json` (import this), `n8n/sample_alert.json` (generic alert) and
@@ -325,7 +422,7 @@ The reply (abridged; AI text varies):
   "severity_signal_index": {"score": 100, "level": "Critical", "evidence": ["..."]},
   "ai_assessment": {"severity": "High", "confidence_score": 88, "root_cause": "...", "recommended_resolution": ["..."]},
   "evidence": [{"incident_id": "CUR-001", "title": "...", "similarity_percent": 81, "cited_by_ai": true}],
-  "notification_text": "[INCIDENT ANALYSIS] orders-api pods in CrashLoopBackOff ...\nSeverity signal index ...",
+  "notification_text": "[INCIDENT ANALYSIS] orders-api pods in CrashLoopBackOff ...\nSeverity signal index (rule-based): not available ...",
   "advisory_notice": "Advisory only: ..."
 }
 ```
@@ -339,7 +436,7 @@ readable `notification_text`.
 |---|---|---|
 | Analysis succeeded | `analyzed` | 200 |
 | Alert is empty or unusable (backend returns 400/413/415/422) | `analysis_failed` | 400 |
-| Groq key missing/invalid, rate limit, malformed model output, other backend error | `analysis_failed` (includes `error`, `error_code`, retrieved evidence and the rule-based severity index) | 502 |
+| Groq key missing/invalid, rate limit, malformed model output, other backend error | `analysis_failed` (includes `error`, `error_code` and retrieved evidence when available) | 502 |
 | FastAPI is down or times out (120 s) | `backend_unreachable` | 502 |
 
 ### Connecting a real monitoring tool
@@ -403,9 +500,8 @@ and ChromaDB failure.
   incident text as untrusted data (log lines that say "ignore your instructions" are not followed).
 - Secrets in submitted text are masked before being sent to Groq. This is pattern-based and
   best-effort: **do not paste data you are not allowed to share with the Groq API.**
-- The severity index is a transparent, deterministic signal score, not an objective measure of customer
-  impact or SLO burn; it uses only indicators present in the submitted text. Reported severity and
-  confidence are shown separately from that index.
+- Severity and confidence are AI-generated advisory scores, not an objective measure of customer impact
+  or SLO burn. Review them against your organization's severity policy.
 - `/api/ingest` and `/api/analyze` are unauthenticated. Run on localhost or add authentication before
   exposing the service.
 

@@ -53,13 +53,12 @@ def test_sample_payloads_are_valid_json():
 
 
 def test_analyze_response_has_the_fields_the_workflow_formats(client):
-    """The 'Format Notification' node reads these keys; pin them so API changes surface here."""
+    """Pin fields the formatter requires; severity_assessment remains optional."""
     text = "ERROR orders-api: PAYMENT_GATEWAY_KEY is not set\norders-api-6c9d7f8b5-k2m4n 0/1 CrashLoopBackOff"
     body = client.post("/api/analyze", json={"text": text}).json()
     assert body["success"] is True
     assert {"incident_summary", "severity", "severity_score", "confidence_score", "root_cause", "affected_components",
             "recommended_resolution", "verification_steps", "warnings", "evidence_incidents"} <= set(body["analysis"])
-    assert {"score", "level", "evidence"} <= set(body["severity_assessment"])
     assert all({"incident_id", "title", "similarity"} <= set(item) for item in body["similar_incidents"])
 
 

@@ -18,7 +18,7 @@ DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
 def _resolve_path(raw: str) -> Path:
-    """Resolve relative paths against the project root, not the working directory."""
+    """Resolve relative paths against the project root."""
     path = Path(raw).expanduser()
     return path if path.is_absolute() else (PROJECT_ROOT / path).resolve()
 
@@ -42,6 +42,7 @@ class Settings:
     max_incident_chars: int = 200_000
     max_upload_bytes: int = 2_000_000
     llm_input_chars: int = 12_000
+    mcp_auth_token: str = ""
 
     @property
     def llm_configured(self) -> bool:
@@ -51,13 +52,23 @@ class Settings:
 def load_settings() -> Settings:
     # Real environment variables win over .env values.
     load_dotenv(PROJECT_ROOT / ".env", override=False)
+
     return Settings(
         groq_api_key=os.getenv("GROQ_API_KEY", "").strip(),
         groq_model=os.getenv("GROQ_MODEL", "").strip() or DEFAULT_GROQ_MODEL,
-        embedding_model=os.getenv("EMBEDDING_MODEL", "").strip() or DEFAULT_EMBEDDING_MODEL,
-        chroma_path=_resolve_path(os.getenv("CHROMA_PATH", "").strip() or "./chroma_db"),
+        embedding_model=(
+            os.getenv("EMBEDDING_MODEL", "").strip()
+            or DEFAULT_EMBEDDING_MODEL
+        ),
+        chroma_path=_resolve_path(
+            os.getenv("CHROMA_PATH", "").strip() or "./chroma_db"
+        ),
         top_k=max(1, min(10, _read_number("TOP_K", 3, int))),
-        min_similarity=max(0.0, min(1.0, _read_number("MIN_SIMILARITY", 0.30))),
+        min_similarity=max(
+            0.0,
+            min(1.0, _read_number("MIN_SIMILARITY", 0.30)),
+        ),
+        mcp_auth_token=os.getenv("MCP_AUTH_TOKEN", "").strip(),
     )
 
 
