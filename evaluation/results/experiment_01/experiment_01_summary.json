@@ -1,0 +1,13 @@
+{
+  "experiment": "Experiment 1 - Query Construction",
+  "evaluation_date": "2026-12-05T09:19:46.554602+00:00",
+  "total_cases": 50,
+  "historical_incidents": 400,
+  "top_k": 5,
+  "min_similarity": 0.3,
+  "baseline_average_time_ms": 334.85,
+  "experiment_average_time_ms": 23.08,
+  "baseline_empty_retrievals": 0,
+  "experiment_empty_retrievals": 0,
+  "note": "Retrieval outputs are saved for relevance grading. Retrieval count and latency alone do not establish relevance."
+}

@@ -1,0 +1,195 @@
+{
+  "id": "incidentAlertAi01",
+  "name": "Incident Alert -> AI Analysis (advisory only)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "INCIDENT ALERT -> ANALYSIS (advisory only)\n\n1. A monitoring tool POSTs an alert to this webhook.\n2. 'Normalize Alert' turns it into plain incident text.\n3. 'Analyze Incident' calls the existing FastAPI /api/analyze (RAG + ChromaDB + Groq).\n4. 'Format Notification' builds a clean result; 'Respond to Webhook' returns it.\n\nSet the backend URL in the 'Settings' node. Add Slack / Teams / email nodes after 'Format Notification' and use {{ $json.notification_text }}.\n\nn8n only passes data around. It has no credentials and cannot run commands or change infrastructure.",
+        "height": 300,
+        "width": 520
+      },
+      "id": "6f1c7a52-0b1e-4f0a-9d70-3a1d5d1c0001",
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "incident-alert",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "6f1c7a52-0b1e-4f0a-9d70-3a1d5d1c0002",
+      "name": "Incident Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "3c2d9f0e-7a41-4a43-8d5b-6e1f0a9b7c10"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7b0a1c2d-0001-4000-8000-000000000001",
+              "name": "analyze_url",
+              "value": "http://127.0.0.1:8000/api/analyze",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "6f1c7a52-0b1e-4f0a-9d70-3a1d5d1c0003",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turn whatever the monitoring system sent into plain incident text for FastAPI /api/analyze.\n// Supported: {\"text\": \"...\"}, Prometheus Alertmanager webhooks, and generic JSON alerts\n// ({title, service, environment, severity, description, logs, ...}). Anything else is sent as JSON text.\n// This node only reshapes data. It never contacts infrastructure.\nconst MAX_CHARS = 50000;\nconst MAX_ALERTS = 10;\n\nconst item = $input.first().json;\nconst body = item.body && typeof item.body === 'object' && !Array.isArray(item.body) ? item.body : {};\n\nconst clean = (value) => (value === undefined || value === null ? '' : String(value).trim());\nconst pick = (obj, keys) => {\n  for (const key of keys) {\n    const value = clean(obj && obj[key]);\n    if (value) return value;\n  }\n  return '';\n};\nconst toLines = (value) => (Array.isArray(value) ? value.map(clean).filter(Boolean).join('\\n') : clean(value));\n\nfunction describeAlert(alert) {\n  const labels = alert.labels || {};\n  const notes = alert.annotations || {};\n  const out = [];\n  const add = (label, value) => { if (clean(value)) out.push(`${label}: ${clean(value)}`); };\n  add('Alert', pick(labels, ['alertname']) || pick(alert, ['title', 'name']));\n  add('Status', alert.status);\n  add('Severity', pick(labels, ['severity', 'priority']));\n  add('Service', pick(labels, ['service', 'app', 'job', 'deployment']));\n  add('Environment', pick(labels, ['environment', 'env', 'cluster']));\n  add('Namespace', labels.namespace);\n  add('Pod', labels.pod);\n  add('Instance', labels.instance);\n  add('Summary', notes.summary);\n  add('Description', notes.description || notes.message);\n  add('Started', alert.startsAt);\n  add('Source', alert.generatorURL);\n  return out;\n}\n\nlet source = 'raw';\nlet title = '';\nlet service = '';\nlet environment = '';\nlet severity = '';\nlet text = '';\n\nif (typeof body.text === 'string' && body.text.trim()) {\n  source = 'text';\n  text = body.text.trim();\n  title = pick(body, ['title']);\n  service = pick(body, ['service']);\n  environment = pick(body, ['environment']);\n  severity = pick(body, ['severity']);\n} else if (Array.isArray(body.alerts) && body.alerts.length) {\n  source = 'alertmanager';\n  const alerts = body.alerts.slice(0, MAX_ALERTS);\n  const first = alerts[0].labels || {};\n  title = pick(first, ['alertname']) || pick(body.commonLabels, ['alertname']) || 'Alertmanager alert';\n  service = pick(first, ['service', 'app', 'job', 'deployment']);\n  environment = pick(first, ['environment', 'env', 'cluster']);\n  severity = pick(first, ['severity', 'priority']);\n  const blocks = alerts.map((alert) => describeAlert(alert).join('\\n'));\n  const extra = body.alerts.length > MAX_ALERTS ? `\\n\\n(${body.alerts.length - MAX_ALERTS} more alert(s) omitted)` : '';\n  text = `Prometheus Alertmanager notification (${body.alerts.length} alert(s), group status: ${clean(body.status) || 'unknown'})\\n\\n${blocks.join('\\n\\n')}${extra}`;\n} else if (Object.keys(body).length) {\n  const generic = pick(body, ['title', 'name', 'alertname', 'summary']);\n  const description = pick(body, ['description', 'message', 'details', 'error']);\n  const logs = toLines(body.logs || body.log || body.log_lines);\n  if (generic || description || logs) {\n    source = 'generic';\n    title = generic;\n    service = pick(body, ['service', 'app', 'application']);\n    environment = pick(body, ['environment', 'env']);\n    severity = pick(body, ['severity', 'priority']);\n    const out = [];\n    const add = (label, value) => { if (clean(value)) out.push(`${label}: ${clean(value)}`); };\n    add('Incident', title);\n    add('Severity', severity);\n    add('Service', service);\n    add('Environment', environment);\n    add('Alert source', pick(body, ['source', 'monitor', 'tool']));\n    add('Detected at', pick(body, ['timestamp', 'time', 'detected_at']));\n    add('Description', description);\n    if (logs) out.push(`Logs:\\n${logs}`);\n    add('Reference', pick(body, ['url', 'link', 'runbook']));\n    text = out.join('\\n');\n  } else {\n    text = JSON.stringify(body, null, 2); // the backend flattens JSON incident text itself\n  }\n}\n\nif (text.length > MAX_CHARS) text = `${text.slice(0, MAX_CHARS)}\\n[... truncated by n8n workflow ...]`;\n\nreturn [{\n  json: {\n    text,\n    source,\n    title: title || 'Untitled incident',\n    service,\n    environment,\n    severity,\n    received_at: new Date().toISOString(),\n    analyze_url: item.analyze_url,\n  },\n}];\n"
+      },
+      "id": "6f1c7a52-0b1e-4f0a-9d70-3a1d5d1c0004",
+      "name": "Normalize Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.analyze_url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "6f1c7a52-0b1e-4f0a-9d70-3a1d5d1c0005",
+      "name": "Analyze Incident",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turn the FastAPI response (or a connection error) into one clean, notification-ready object.\n// Output fields can be mapped straight into Slack / Teams / email nodes later.\nconst alert = $('Normalize Alert').first().json;\nconst res = $input.first().json;\n\nconst ADVISORY = 'Advisory only: the AI analysis is a suggestion. Nothing was executed or changed by n8n or the platform. Review every suggested command before running it.';\nconst list = (value) => (Array.isArray(value) ? value.filter((v) => v !== undefined && v !== null && String(v).trim()) : []);\nconst numbered = (items) => items.map((entry, i) => `${i + 1}. ${entry}`).join('\\n');\n\nconst base = {\n  received_at: alert.received_at,\n  incident: {\n    title: alert.title,\n    service: alert.service || null,\n    environment: alert.environment || null,\n    reported_severity: alert.severity || null,\n    source: alert.source,\n  },\n  advisory_notice: ADVISORY,\n};\n\nconst body = res && typeof res.body === 'object' && res.body !== null ? res.body : null;\nconst statusCode = res && Number.isInteger(res.statusCode) ? res.statusCode : null;\n\n// 1) Backend not reachable at all (connection refused, DNS error, timeout)\nif (statusCode === null) {\n  const reason = res && res.error ? (typeof res.error === 'string' ? res.error : (res.error.message || JSON.stringify(res.error))) : 'No response received';\n  return [{ json: {\n    ...base,\n    status: 'backend_unreachable',\n    http_status: 502,\n    error: `Could not reach the analysis backend at ${alert.analyze_url}: ${reason}`,\n    notification_text: [\n      `[INCIDENT ANALYSIS UNAVAILABLE] ${alert.title}`,\n      `The analysis backend could not be reached (${reason}).`,\n      `Check that FastAPI is running and that the URL in the \"Settings\" node is correct: ${alert.analyze_url}`,\n      'Please triage this alert manually.',\n      '',\n      ADVISORY,\n    ].join('\\n'),\n  } }];\n}\n\n// 2) Backend answered with success\nif (statusCode === 200 && body && body.success === true) {\n  const a = body.analysis || {};\n  const sev = body.severity_assessment || {};\n  const evidence = list(body.similar_incidents).map((s) => ({\n    incident_id: s.incident_id,\n    title: s.title,\n    similarity_percent: Math.round((Number(s.similarity) || 0) * 100),\n    cited_by_ai: list(a.evidence_incidents).includes(s.incident_id),\n  }));\n  const index = Number.isFinite(sev.score) ? `${sev.score}/100 (${sev.level})` : 'not available (no severity signals in the alert)';\n  const resolution = list(a.recommended_resolution);\n  const verification = list(a.verification_steps);\n  const warnings = list(a.warnings);\n  const components = list(a.affected_components);\n\n  const lines = [\n    `[INCIDENT ANALYSIS] ${alert.title}`,\n    `Service: ${alert.service || 'not specified'} | Environment: ${alert.environment || 'not specified'}`,\n    `Severity signal index (rule-based): ${index}`,\n    `AI severity assessment: ${a.severity || 'Unknown'} (${a.severity_score ?? 0}/100) | AI confidence: ${a.confidence_score ?? 0}%`,\n    '',\n    `Summary: ${a.incident_summary || 'Not provided.'}`,\n    `Probable root cause (AI): ${a.root_cause || 'Not provided.'}`,\n  ];\n  if (components.length) lines.push(`Affected components: ${components.join(', ')}`);\n  if (resolution.length) lines.push('', 'Suggested next steps (human review required):', numbered(resolution));\n  if (verification.length) lines.push('', 'Verification steps:', numbered(verification));\n  if (evidence.length) {\n    lines.push('', 'Similar historical incidents:');\n    evidence.forEach((e) => lines.push(`- ${e.incident_id}: ${e.title} (${e.similarity_percent}% similar${e.cited_by_ai ? ', cited by AI' : ''})`));\n  } else {\n    lines.push('', 'Similar historical incidents: none above the similarity threshold.');\n  }\n  if (warnings.length) lines.push('', 'Warnings:', ...warnings.map((w) => `- ${w}`));\n  lines.push('', ADVISORY);\n\n  return [{ json: {\n    ...base,\n    status: 'analyzed',\n    http_status: 200,\n    severity_signal_index: { score: Number.isFinite(sev.score) ? sev.score : null, level: sev.level || 'Unknown', evidence: list(sev.evidence) },\n    ai_assessment: {\n      severity: a.severity || 'Unknown',\n      severity_score: a.severity_score ?? 0,\n      confidence_score: a.confidence_score ?? 0,\n      summary: a.incident_summary || '',\n      root_cause: a.root_cause || '',\n      affected_components: components,\n      recommended_resolution: resolution,\n      verification_steps: verification,\n      preventive_actions: list(a.preventive_actions),\n      warnings,\n    },\n    evidence,\n    notification_text: lines.join('\\n'),\n  } }];\n}\n\n// 3) Backend answered with an error (bad input, missing/invalid Groq key, rate limit, malformed model output, ...)\nconst reason = body && body.error ? body.error : `Unexpected response from the analysis backend (HTTP ${statusCode}).`;\nconst badInput = [400, 413, 415, 422].includes(statusCode);\nconst evidence = list(body && body.similar_incidents).map((s) => ({\n  incident_id: s.incident_id,\n  title: s.title,\n  similarity_percent: Math.round((Number(s.similarity) || 0) * 100),\n}));\nconst sev = (body && body.severity_assessment) || {};\nconst lines = [\n  `[INCIDENT ANALYSIS UNAVAILABLE] ${alert.title}`,\n  `Reason: ${reason}`,\n];\nif (Number.isFinite(sev.score)) lines.push(`Severity signal index (rule-based, still available): ${sev.score}/100 (${sev.level})`);\nif (evidence.length) {\n  lines.push('', 'Similar historical incidents found before the failure:');\n  evidence.forEach((e) => lines.push(`- ${e.incident_id}: ${e.title} (${e.similarity_percent}% similar)`));\n}\nlines.push('', 'Please triage this alert manually or open the dashboard and re-run the analysis.', '', ADVISORY);\n\nreturn [{ json: {\n  ...base,\n  status: 'analysis_failed',\n  http_status: badInput ? 400 : 502,\n  backend_status_code: statusCode,\n  error: reason,\n  error_code: (body && body.error_code) || null,\n  severity_signal_index: Number.isFinite(sev.score) ? { score: sev.score, level: sev.level, evidence: list(sev.evidence) } : null,\n  evidence,\n  notification_text: lines.join('\\n'),\n} }];\n"
+      },
+      "id": "6f1c7a52-0b1e-4f0a-9d70-3a1d5d1c0006",
+      "name": "Format Notification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": "={{ $json.http_status }}"
+        }
+      },
+      "id": "6f1c7a52-0b1e-4f0a-9d70-3a1d5d1c0007",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Incident Webhook": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Normalize Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Alert": {
+      "main": [
+        [
+          {
+            "node": "Analyze Incident",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Incident": {
+      "main": [
+        [
+          {
+            "node": "Format Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Notification": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

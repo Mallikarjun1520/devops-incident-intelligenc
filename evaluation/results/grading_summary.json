@@ -1,0 +1,25 @@
+{
+  "evaluation_cases": 50,
+  "retrieved_incidents_compared": 250,
+  "grading_method": "MiniLM cosine similarity of expected and candidate root causes",
+  "thresholds": {
+    "grade_3": ">= 0.7",
+    "grade_2": ">= 0.58",
+    "grade_1": ">= 0.45",
+    "grade_0": "< 0.45"
+  },
+  "thresholds_are_calibrated": false,
+  "proposed_grade_distribution": {
+    "0": 152,
+    "1": 65,
+    "2": 28,
+    "3": 5
+  },
+  "manual_review_count": 75,
+  "mean_root_cause_similarity": 0.3955,
+  "outputs": [
+    "D:\\devops-incident-intelligence\\evaluation\\results\\auto_relevance_grades.csv",
+    "D:\\devops-incident-intelligence\\evaluation\\results\\manual_review.csv",
+    "D:\\devops-incident-intelligence\\evaluation\\results\\grading_summary.json"
+  ]
+}

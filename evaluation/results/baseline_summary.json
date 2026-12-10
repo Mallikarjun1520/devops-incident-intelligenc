@@ -1,0 +1,12 @@
+{
+  "evaluation_date": "2026-12-01T12:16:51.145941+00:00",
+  "total_cases": 50,
+  "historical_incidents": 400,
+  "empty_retrieval_cases": 0,
+  "non_empty_retrieval_cases": 50,
+  "average_retrieval_time_ms": 265.54,
+  "retrieval_method": "Existing MiniLM + ChromaDB cosine retrieval",
+  "top_k": 5,
+  "min_similarity": 0.3,
+  "note": "Recall@K is not calculated because relevant historical incident IDs have not been annotated."
+}

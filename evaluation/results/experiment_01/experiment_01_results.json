@@ -1,0 +1,4338 @@
+[
+  {
+    "case_id": "EV-001",
+    "baseline": {
+      "query": "Signals: OOMKilled. Components: Kubernetes, Docker. Category: Kubernetes. Service: payment-service-7d9f8b\nWARN kubelet[1234]: pod/payment-service-7d9f8b-xk2p9 container=payment-api exceeded memory limit: usage=512Mi limit=512Mi\nINFO kubelet[1234]: Killing container with id docker://a3f9c: Need to kill pod.\nWARN kubelet[1234]: OOMKilling container payment-api in pod payment-service-7d9f8b-xk2p9\nINFO replicaset-controller: Successfully deleted pod payment-service-7d9f8b-xk2p9\nINFO replicaset-controller: Created pod payment-service-7d9f8b-mn3q1\nWARN HPA: payment-service current replicas 3 desired 3 (no scale)\nAlerts: PodOOMKilled firing for payment-service. P95 latency spiked to 4200ms. 3 restarts in 10 minutes. Memory usage trend: steady climb over 90 minutes before OOM.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "CUR-002",
+          "title": "Payment Service OOMKilled Under Peak Traffic",
+          "similarity": 0.8625,
+          "distance": 0.1375
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-012",
+          "title": "Checkout Service Pods Repeatedly OOMKilled After Deploy",
+          "similarity": 0.8415,
+          "distance": 0.1585
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-011",
+          "title": "Kubernetes Pods Repeatedly OOMKilled Due to Memory Leak in Node.js Checkout Service",
+          "similarity": 0.8265,
+          "distance": 0.1735
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-066",
+          "title": "Kubernetes Node Memory Pressure Evicting Critical Pods",
+          "similarity": 0.7935,
+          "distance": 0.2065
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-304",
+          "title": "Kubernetes Memory Limit Exceeded Causing CrashLoopBackOff",
+          "similarity": 0.7827,
+          "distance": 0.2173
+        }
+      ],
+      "retrieval_time_ms": 14870.34
+    },
+    "experiment_01": {
+      "query": "Error signals: OOMKilled\nAffected components: Kubernetes, Docker\nCategory: Kubernetes\nService: payment-service-7d9f8b\nDiagnostic evidence: 2024-01-15T08:23:14Z WARN kubelet[1234]: pod/payment-service-7d9f8b-xk2p9 container=payment-api exceeded memory limit: usage=512Mi limit=512Mi | Alerts: PodOOMKilled firing for payment-service. P95 latency spiked to 4200ms. 3 restarts in 10 minutes. Memory usage trend: steady climb over 90 minutes before OOM.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "CUR-002",
+          "title": "Payment Service OOMKilled Under Peak Traffic",
+          "similarity": 0.8703,
+          "distance": 0.1297
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-012",
+          "title": "Checkout Service Pods Repeatedly OOMKilled After Deploy",
+          "similarity": 0.8109,
+          "distance": 0.1891
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-066",
+          "title": "Kubernetes Node Memory Pressure Evicting Critical Pods",
+          "similarity": 0.8033,
+          "distance": 0.1967
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-011",
+          "title": "Kubernetes Pods Repeatedly OOMKilled Due to Memory Leak in Node.js Checkout Service",
+          "similarity": 0.7958,
+          "distance": 0.2042
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-001",
+          "title": "Production Kubernetes Cluster - Pods CrashLooping",
+          "similarity": 0.7643,
+          "distance": 0.2357
+        }
+      ],
+      "retrieval_time_ms": 29.5
+    }
+  },
+  {
+    "case_id": "EV-002",
+    "baseline": {
+      "query": "Signals: Connection Refused, Bad Gateway / Unavailable, Too Many Connections, Fatal/Panic. Components: PostgreSQL. Category: Database\nERROR postgres[5432]: remaining connection slots are reserved for non-replication superuser connections\nERROR app-server-01: FATAL: remaining connection slots are reserved for non-replication superuser connections\nERROR app-server-02: FATAL: remaining connection slots are reserved for non-replication superuser connections\nERROR app-server-03: could not connect to server: Connection refused\nMetrics: active_connections=100, max_connections=100, idle_in_transaction=47, waiting_queries=312\nERROR pgbouncer: server conn alloc for user app_user failed\nAlert: PostgreSQL connection pool exhausted. Order service returning HTTP 503.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "CUR-003",
+          "title": "PostgreSQL Connection Exhaustion: Too Many Connections",
+          "similarity": 0.7212,
+          "distance": 0.2788
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-296",
+          "title": "Database Connection Pool Exhaustion",
+          "similarity": 0.7107,
+          "distance": 0.2893
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-094",
+          "title": "PostgreSQL Connection Pool Exhaustion During Flash Sale",
+          "similarity": 0.6992,
+          "distance": 0.3008
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-102",
+          "title": "Connection Pool Misconfiguration After Deployment",
+          "similarity": 0.6428,
+          "distance": 0.3572
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-095",
+          "title": "Payment API Returning HTTP 503",
+          "similarity": 0.6179,
+          "distance": 0.3821
+        }
+      ],
+      "retrieval_time_ms": 36.43
+    },
+    "experiment_01": {
+      "query": "Error signals: Connection Refused, Bad Gateway / Unavailable, Too Many Connections, Fatal/Panic\nAffected components: PostgreSQL\nCategory: Database\nDiagnostic evidence: 2024-01-16T14:05:34Z ERROR app-server-03: could not connect to server: Connection refused | Metrics: active_connections=100, max_connections=100, idle_in_transaction=47, waiting_queries=312 | Alert: PostgreSQL connection pool exhausted. Order service returning HTTP 503.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-296",
+          "title": "Database Connection Pool Exhaustion",
+          "similarity": 0.8275,
+          "distance": 0.1725
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-095",
+          "title": "Payment API Returning HTTP 503",
+          "similarity": 0.7305,
+          "distance": 0.2695
+        },
+        {
+          "rank": 3,
+          "incident_id": "CUR-003",
+          "title": "PostgreSQL Connection Exhaustion: Too Many Connections",
+          "similarity": 0.6672,
+          "distance": 0.3328
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-102",
+          "title": "Connection Pool Misconfiguration After Deployment",
+          "similarity": 0.6522,
+          "distance": 0.3478
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-094",
+          "title": "PostgreSQL Connection Pool Exhaustion During Flash Sale",
+          "similarity": 0.6503,
+          "distance": 0.3497
+        }
+      ],
+      "retrieval_time_ms": 26.39
+    }
+  },
+  {
+    "case_id": "EV-003",
+    "baseline": {
+      "query": "Signals: Timeout, Deadlock. Components: MySQL, Ingress / NGINX. Category: Database. Service: downstream\nINFO nginx: upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.1.45, upstream: http://order-svc:8080\nWARN order-service: downstream call to inventory-service timed out after 5000ms\nERROR inventory-service: jdbc connection timeout after 5000ms host=mysql-primary port=3306\nERROR mysql-primary: Deadlock found when trying to get lock; try restarting transaction (repeated x3)\nMetrics: mysql_deadlocks_total increased by 847 in last 5 minutes. Order service error rate 34%. Inventory service p99 latency 12000ms.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-101",
+          "title": "MySQL Deadlock Cascade in Order Processing",
+          "similarity": 0.7801,
+          "distance": 0.2199
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-039",
+          "title": "Order Processing Delays Due to MySQL Deadlock Storm During Peak Traffic",
+          "similarity": 0.7344,
+          "distance": 0.2656
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-291",
+          "title": "Database Deadlock Blocking Transactions",
+          "similarity": 0.6527,
+          "distance": 0.3473
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-082",
+          "title": "MySQL Table Lock Contention Backing Up Query Queue",
+          "similarity": 0.6488,
+          "distance": 0.3512
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-097",
+          "title": "Deadlocks Spiking on Orders Table",
+          "similarity": 0.5959,
+          "distance": 0.4041
+        }
+      ],
+      "retrieval_time_ms": 39.44
+    },
+    "experiment_01": {
+      "query": "Error signals: Timeout, Deadlock\nAffected components: MySQL, Ingress / NGINX\nCategory: Database\nService: downstream\nDiagnostic evidence: 2024-01-17T09:15:22Z INFO nginx: upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.1.45, upstream: http://order-svc:8080 | 2024-01-17T09:15:23Z WARN order-service: downstream call to inventory-service timed out after 5000ms | 2024-01-17T09:15:23Z ERROR inventory-service: jdbc connection timeout after 5000ms host=mysql-primary port=3306 | 2024-01-17T09:15:24Z ERROR mysql-primary: Deadlock found when trying to get lock; try restarting transaction | 2024-01-17T09:15:25Z ERROR mysql-primary: Deadlock found when trying to get lock; try restarting transaction | Metrics: mysql_deadlocks_total increased by 847 in last 5 minutes. Order service error rate 34%. Inventory service p99 latency 12000ms.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-101",
+          "title": "MySQL Deadlock Cascade in Order Processing",
+          "similarity": 0.7803,
+          "distance": 0.2197
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-039",
+          "title": "Order Processing Delays Due to MySQL Deadlock Storm During Peak Traffic",
+          "similarity": 0.7265,
+          "distance": 0.2735
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-291",
+          "title": "Database Deadlock Blocking Transactions",
+          "similarity": 0.6572,
+          "distance": 0.3428
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-082",
+          "title": "MySQL Table Lock Contention Backing Up Query Queue",
+          "similarity": 0.6425,
+          "distance": 0.3575
+        },
+        {
+          "rank": 5,
+          "incident_id": "CUR-008",
+          "title": "Service Timeout Cascade Due to Slow Downstream Dependency",
+          "similarity": 0.5877,
+          "distance": 0.4123
+        }
+      ],
+      "retrieval_time_ms": 41.75
+    }
+  },
+  {
+    "case_id": "EV-004",
+    "baseline": {
+      "query": "Signals: Disk Full. Components: Kubernetes, Docker. Category: Kubernetes. Service: abc123\nCRIT node-exporter: disk usage on /var/lib/docker reached 95%\nERROR kubelet: Failed to create directory /var/lib/kubelet/pods/abc123/volumes: no space left on device\nERROR containerd: failed to create containerd task: failed to create shim task: OCI runtime create failed: container_linux.go:380: creating container process caused: process_linux.go:545: container init caused: rootfs_linux.go:76: mounting rootfs caused: no space left on device: unknown\nWARN kubelet: pod/data-processor-6c8d7f-p9k2m is in Pending state\nERROR kube-scheduler: 0/5 nodes are available: 5 Insufficient disk.\nNote: No new pods have been schedulable on this node for 15 minutes. Node: k8s-worker-04. df output: overlay 95% /var/lib/docker. du shows /var/lib/docker/containers: 48GB of logs from stopped containers.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-325",
+          "title": "Worker Node Entered NotReady State Following Container Runtime Failure",
+          "similarity": 0.7506,
+          "distance": 0.2494
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-259",
+          "title": "Kubernetes Resource Quota Exhaustion",
+          "similarity": 0.7096,
+          "distance": 0.2904
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-331",
+          "title": "Kubernetes Scheduler Failed to Place Pods Due to Resource Constraints",
+          "similarity": 0.6762,
+          "distance": 0.3238
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-328",
+          "title": "etcd Storage Quota Exhaustion Disrupted Kubernetes Control Plane Operations",
+          "similarity": 0.6691,
+          "distance": 0.3309
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-304",
+          "title": "Kubernetes Memory Limit Exceeded Causing CrashLoopBackOff",
+          "similarity": 0.6561,
+          "distance": 0.3439
+        }
+      ],
+      "retrieval_time_ms": 42.95
+    },
+    "experiment_01": {
+      "query": "Error signals: Disk Full\nAffected components: Kubernetes, Docker\nCategory: Kubernetes\nService: abc123\nDiagnostic evidence: 2024-01-18T22:41:05Z CRIT node-exporter: disk usage on /var/lib/docker reached 95% | 2024-01-18T22:41:10Z ERROR kubelet: Failed to create directory /var/lib/kubelet/pods/abc123/volumes: no space left on device | 2024-01-18T22:41:10Z ERROR containerd: failed to create containerd task: failed to create shim task: OCI runtime create failed: container_linux.go:380: creating container process caused: process_linux.go:545: container init caused: rootfs_linux.go:76: mounting rootfs caused: no space left on device: unknown | Note: No new pods have been schedulable on this node for 15 minutes. Node: k8s-worker-04. df output: overlay 95% /var/lib/docker. du shows /var/lib/docker/containers: 48GB of logs from stopped containers.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-325",
+          "title": "Worker Node Entered NotReady State Following Container Runtime Failure",
+          "similarity": 0.7305,
+          "distance": 0.2695
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-259",
+          "title": "Kubernetes Resource Quota Exhaustion",
+          "similarity": 0.6957,
+          "distance": 0.3043
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-328",
+          "title": "etcd Storage Quota Exhaustion Disrupted Kubernetes Control Plane Operations",
+          "similarity": 0.6714,
+          "distance": 0.3286
+        },
+        {
+          "rank": 4,
+          "incident_id": "CUR-010",
+          "title": "EKS Node NotReady Due to Disk Pressure from Container Logs",
+          "similarity": 0.6691,
+          "distance": 0.3309
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-015",
+          "title": "Jenkins Build Pipeline Failures Due to Disk Space Exhaustion on Build Agents",
+          "similarity": 0.6544,
+          "distance": 0.3456
+        }
+      ],
+      "retrieval_time_ms": 40.4
+    }
+  },
+  {
+    "case_id": "EV-005",
+    "baseline": {
+      "query": "Signals: Unauthorized. Components: Redis. Category: Cache. Service: RedisConnectionException\nERROR redis-cluster: CLUSTERDOWN The cluster is down\nERROR session-service: RedisConnectionException: Unable to connect to Redis cluster after 3 retries\nERROR session-service: Falling back to in-memory session store\nERROR auth-service: SessionValidationException: session store unavailable\nWARN api-gateway: returning HTTP 401 for all authenticated endpoints due to session validation failure\nEvent log: 2024-01-19T03:11:48Z - Redis node redis-node-02 became unreachable. 2024-01-19T03:11:52Z - Redis node redis-node-05 became unreachable. Cluster had 6 nodes (3 masters, 3 replicas). Losing 2 masters caused quorum loss.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-348",
+          "title": "Redis Session Store Failure Forced Unexpected User Logouts",
+          "similarity": 0.866,
+          "distance": 0.134
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-219",
+          "title": "Redis Connection Timeout",
+          "similarity": 0.7958,
+          "distance": 0.2042
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-365",
+          "title": "Redis Primary Node Failure Interrupted Cache Operations",
+          "similarity": 0.7908,
+          "distance": 0.2092
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-221",
+          "title": "Redis Primary Node Failure",
+          "similarity": 0.7879,
+          "distance": 0.2121
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-369",
+          "title": "Redis Cluster Slot Allocation Failure Disrupted Distributed Cache Operations",
+          "similarity": 0.785,
+          "distance": 0.215
+        }
+      ],
+      "retrieval_time_ms": 36.31
+    },
+    "experiment_01": {
+      "query": "Error signals: Unauthorized\nAffected components: Redis\nCategory: Cache\nService: RedisConnectionException\nDiagnostic evidence: 2024-01-19T03:12:02Z WARN api-gateway: returning HTTP 401 for all authenticated endpoints due to session validation failure",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-215",
+          "title": "Redis Authentication Configuration Error",
+          "similarity": 0.7911,
+          "distance": 0.2089
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-219",
+          "title": "Redis Connection Timeout",
+          "similarity": 0.7539,
+          "distance": 0.2461
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-348",
+          "title": "Redis Session Store Failure Forced Unexpected User Logouts",
+          "similarity": 0.7291,
+          "distance": 0.2709
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-221",
+          "title": "Redis Primary Node Failure",
+          "similarity": 0.7103,
+          "distance": 0.2897
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-369",
+          "title": "Redis Cluster Slot Allocation Failure Disrupted Distributed Cache Operations",
+          "similarity": 0.6627,
+          "distance": 0.3373
+        }
+      ],
+      "retrieval_time_ms": 18.59
+    }
+  },
+  {
+    "case_id": "EV-006",
+    "baseline": {
+      "query": "Signals: Probe Failure. Components: Kubernetes, CI/CD. Category: Kubernetes. Service: checkout-api\nINFO deployment-controller: Starting rolling update for deployment/checkout-api replicas=10\nINFO deployment-controller: Updated replica set checkout-api-6f9d8c (1 out of 10 updated)\nWARN kubelet: Readiness probe failed: HTTP probe failed with statuscode: 500 container=checkout-api pod=checkout-api-6f9d8c-tq8px (repeated x2)\nINFO deployment-controller: Pausing rollout of checkout-api: detected that the new replicaset is not making progress\nERROR checkout-api: NullPointerException at CheckoutService.java:247 in method processPaymentGatewayResponse\nApp logs from new pod: ERROR checkout-api: Failed to initialize PaymentGatewayClient: environment variable PAYMENT_GW_API_KEY not set",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.7641,
+          "distance": 0.2359
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.7432,
+          "distance": 0.2568
+        },
+        {
+          "rank": 3,
+          "incident_id": "CUR-001",
+          "title": "EKS Pod CrashLoopBackOff After Missing Secret Key",
+          "similarity": 0.7056,
+          "distance": 0.2944
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-012",
+          "title": "Checkout Service Pods Repeatedly OOMKilled After Deploy",
+          "similarity": 0.6982,
+          "distance": 0.3018
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-135",
+          "title": "Webhook Timeout Blocking All Pod Creation",
+          "similarity": 0.68,
+          "distance": 0.32
+        }
+      ],
+      "retrieval_time_ms": 39.23
+    },
+    "experiment_01": {
+      "query": "Error signals: Probe Failure\nAffected components: Kubernetes, CI/CD\nCategory: Kubernetes\nService: checkout-api",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.7441,
+          "distance": 0.2559
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.7291,
+          "distance": 0.2709
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-263",
+          "title": "Kubernetes Service Selector Misconfiguration",
+          "similarity": 0.6954,
+          "distance": 0.3046
+        },
+        {
+          "rank": 4,
+          "incident_id": "CUR-001",
+          "title": "EKS Pod CrashLoopBackOff After Missing Secret Key",
+          "similarity": 0.6706,
+          "distance": 0.3294
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-012",
+          "title": "Checkout Service Pods Repeatedly OOMKilled After Deploy",
+          "similarity": 0.6671,
+          "distance": 0.3329
+        }
+      ],
+      "retrieval_time_ms": 14.7
+    }
+  },
+  {
+    "case_id": "EV-007",
+    "baseline": {
+      "query": "Components: Kubernetes. Category: Kubernetes. Service: user-service\nWARN node: eth0 packet loss 23% detected by blackbox-exporter target=10.0.2.15\nWARN node: eth0 packet loss 31% detected by blackbox-exporter target=10.0.2.15\nERROR grpc: rpc error: code = Unavailable desc = connection reset by peer (service: user-service -> recommendation-service)\nWARN service-mesh: retrying request to recommendation-service (attempt 2/3)\nERROR service-mesh: all retries exhausted for recommendation-service\nERROR user-service: RecommendationClient circuit breaker OPEN after 5 consecutive failures\nMetrics: network_transmit_drop_total on k8s-worker-02 increased from 0 to 4821 in 10 minutes. Only pods on k8s-worker-02 affected. Pods on other nodes healthy.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.6815,
+          "distance": 0.3185
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-130",
+          "title": "DaemonSet Rollout Breaking Node Networking",
+          "similarity": 0.6586,
+          "distance": 0.3414
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.6537,
+          "distance": 0.3463
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-012",
+          "title": "Checkout Service Pods Repeatedly OOMKilled After Deploy",
+          "similarity": 0.6495,
+          "distance": 0.3505
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-266",
+          "title": "Kubernetes Pod CrashLoopBackOff",
+          "similarity": 0.6446,
+          "distance": 0.3554
+        }
+      ],
+      "retrieval_time_ms": 37.75
+    },
+    "experiment_01": {
+      "query": "Affected components: Kubernetes\nCategory: Kubernetes\nService: user-service\nDiagnostic evidence: 2024-01-21T16:45:30Z ERROR grpc: rpc error: code = Unavailable desc = connection reset by peer (service: user-service -> recommendation-service)",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-263",
+          "title": "Kubernetes Service Selector Misconfiguration",
+          "similarity": 0.6835,
+          "distance": 0.3165
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.6598,
+          "distance": 0.3402
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-266",
+          "title": "Kubernetes Pod CrashLoopBackOff",
+          "similarity": 0.647,
+          "distance": 0.353
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-062",
+          "title": "ArgoCD Sync Failures After CRD Version Mismatch Causes Config Drift",
+          "similarity": 0.613,
+          "distance": 0.387
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-261",
+          "title": "Kubernetes Horizontal Autoscaler Failure",
+          "similarity": 0.6122,
+          "distance": 0.3878
+        }
+      ],
+      "retrieval_time_ms": 19.33
+    }
+  },
+  {
+    "case_id": "EV-008",
+    "baseline": {
+      "query": "Signals: Access Denied. Components: AWS IAM, Terraform. Category: Authentication. Service: PermissionDenied\nINFO cron-runner: Starting daily-report-job for 2024-01-22\nERROR report-service: PermissionDenied: GCS bucket gs://analytics-reports-prod read access denied for service account report-sa@project.iam.gserviceaccount.com\nERROR report-service: Failed to fetch source data: access denied\nWARN cron-runner: daily-report-job failed with exit code 1\nEvent: GCP IAM policy was updated 2024-01-21T23:15:00Z by admin-user terraform apply - removed roles/storage.objectViewer from report-sa on gs://analytics-reports-prod. Ticket INC-9821 notes: Terraform drift remediation run, applied stored state. Report job worked correctly until this change.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-071",
+          "title": "Terraform Apply Failing After Provider Version Drift",
+          "similarity": 0.6482,
+          "distance": 0.3518
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-022",
+          "title": "Terraform Apply Deadlocked Due to Orphaned State Lock",
+          "similarity": 0.6179,
+          "distance": 0.3821
+        },
+        {
+          "rank": 3,
+          "incident_id": "CUR-005",
+          "title": "IAM AccessDenied for EKS Service Account (IRSA)",
+          "similarity": 0.6067,
+          "distance": 0.3933
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-020",
+          "title": "Terraform Apply Blocked Indefinitely Due to Stale State Lock in DynamoDB",
+          "similarity": 0.5941,
+          "distance": 0.4059
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-004",
+          "title": "Terraform Apply Fails - State Lock Acquisition",
+          "similarity": 0.5918,
+          "distance": 0.4082
+        }
+      ],
+      "retrieval_time_ms": 36.37
+    },
+    "experiment_01": {
+      "query": "Error signals: Access Denied\nAffected components: AWS IAM, Terraform\nCategory: Authentication\nService: PermissionDenied\nDiagnostic evidence: 2024-01-22T07:00:02Z ERROR report-service: PermissionDenied: GCS bucket gs://analytics-reports-prod read access denied for service account report-sa@project.iam.gserviceaccount.com | 2024-01-22T07:00:02Z ERROR report-service: Failed to fetch source data: access denied",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "CUR-005",
+          "title": "IAM AccessDenied for EKS Service Account (IRSA)",
+          "similarity": 0.6598,
+          "distance": 0.3402
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-078",
+          "title": "S3 Bucket Policy Misconfiguration Exposed Customer Data Publicly",
+          "similarity": 0.6384,
+          "distance": 0.3616
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-076",
+          "title": "EKS IRSA Misconfiguration Causing S3 Access Denied",
+          "similarity": 0.6151,
+          "distance": 0.3849
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-032",
+          "title": "Static Asset Delivery Outage Due to Accidental S3 Bucket Policy Overwrite",
+          "similarity": 0.5983,
+          "distance": 0.4017
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-358",
+          "title": "Object Storage Bucket Permission Misconfiguration Blocked Application Access",
+          "similarity": 0.5934,
+          "distance": 0.4066
+        }
+      ],
+      "retrieval_time_ms": 26.33
+    }
+  },
+  {
+    "case_id": "EV-009",
+    "baseline": {
+      "query": "Signals: Pod Evicted, Access Denied. Category: Storage\nERROR elasticsearch: [data-node-3] flood stage disk watermark [95%] exceeded on [data-node-3] free: 2gb, all indices on this node will be marked read-only\nWARN elasticsearch: index [logs-2024.01.23] has been set to read-only due to disk pressure\nERROR logstash: Failed to index document: ClusterBlockException[blocked by: [FORBIDDEN/12/index read-only / allow delete (api)];]\nERROR logstash: retrying index operation (attempt 1/5)\nERROR logstash: max retries exceeded, dropping 1240 log events\nMetrics: ES data-node-3 disk: 95% used. Index retention policy set to 90 days. Actual oldest index: logs-2023.09.15. Last ILM run: 2024-01-22T00:00:00Z (successful). ILM next run scheduled 2024-01-24T00:00:00Z.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-300",
+          "title": "Elasticsearch Cluster Entered Read-Only Mode After High Disk Watermark Breach",
+          "similarity": 0.8191,
+          "distance": 0.1809
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-084",
+          "title": "Elasticsearch Shard Allocation Failure From Disk Watermark Breach",
+          "similarity": 0.8098,
+          "distance": 0.1902
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-042",
+          "title": "Elasticsearch Cluster Turned Red After Disk Watermark Breach on Data Nodes",
+          "similarity": 0.7438,
+          "distance": 0.2562
+        },
+        {
+          "rank": 4,
+          "incident_id": "CUR-010",
+          "title": "EKS Node NotReady Due to Disk Pressure from Container Logs",
+          "similarity": 0.6711,
+          "distance": 0.3289
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-311",
+          "title": "Elasticsearch JVM Heap Saturation Caused Search Cluster Instability",
+          "similarity": 0.644,
+          "distance": 0.356
+        }
+      ],
+      "retrieval_time_ms": 42.86
+    },
+    "experiment_01": {
+      "query": "Error signals: Pod Evicted, Access Denied\nCategory: Storage\nEnvironment: Staging\nDiagnostic evidence: 2024-01-23T13:20:00Z ERROR elasticsearch: [data-node-3] flood stage disk watermark [95%] exceeded on [data-node-3] free: 2gb, all indices on this node will be marked read-only | 2024-01-23T13:20:06Z ERROR logstash: Failed to index document: ClusterBlockException[blocked by: [FORBIDDEN/12/index read-only / allow delete (api)];]",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-084",
+          "title": "Elasticsearch Shard Allocation Failure From Disk Watermark Breach",
+          "similarity": 0.8292,
+          "distance": 0.1708
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-300",
+          "title": "Elasticsearch Cluster Entered Read-Only Mode After High Disk Watermark Breach",
+          "similarity": 0.8205,
+          "distance": 0.1795
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-042",
+          "title": "Elasticsearch Cluster Turned Red After Disk Watermark Breach on Data Nodes",
+          "similarity": 0.7599,
+          "distance": 0.2401
+        },
+        {
+          "rank": 4,
+          "incident_id": "CUR-010",
+          "title": "EKS Node NotReady Due to Disk Pressure from Container Logs",
+          "similarity": 0.6726,
+          "distance": 0.3274
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-009",
+          "title": "Elasticsearch Cluster - Split Brain Scenario",
+          "similarity": 0.6411,
+          "distance": 0.3589
+        }
+      ],
+      "retrieval_time_ms": 27.25
+    }
+  },
+  {
+    "case_id": "EV-010",
+    "baseline": {
+      "query": "Signals: Access Denied, Fatal/Panic. Components: Kubernetes. Category: Authentication\nERROR vault-agent: failed to renew token: [REDACTED] Forbidden\nERROR vault-agent: token renewal failed, attempting re-authentication\nERROR vault-agent: Kubernetes auth failed: permission denied\nERROR app-container: Failed to retrieve secret from Vault: 403 Forbidden path=secret/data/prod/db-credentials\nERROR db-connection-pool: Failed to initialize: could not read database password\nFATAL api-server: Startup failed: database connection pool initialization error\nEvent: Vault policy 'app-prod-policy' was updated at 2024-01-24T18:50:00Z. Change: path secret/data/prod/* was changed to secret/data/staging/*. Updated by engineer via Vault UI during staging environment setup.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-379",
+          "title": "Secret Injection Failure Prevented Newly Deployed Applications from Starting",
+          "similarity": 0.7774,
+          "distance": 0.2226
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-063",
+          "title": "Vault Auto-Unseal Failure Blocks Application Secret Retrieval Fleet-Wide",
+          "similarity": 0.7413,
+          "distance": 0.2587
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-257",
+          "title": "Kubernetes Secret Not Mounted",
+          "similarity": 0.7201,
+          "distance": 0.2799
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-322",
+          "title": "CrashLoopBackOff Triggered by Invalid Environment Variable Configuration",
+          "similarity": 0.6917,
+          "distance": 0.3083
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-054",
+          "title": "Secrets Access Outage After Vault Cluster Auto-Sealed Following Storage Backend Failure",
+          "similarity": 0.6865,
+          "distance": 0.3135
+        }
+      ],
+      "retrieval_time_ms": 37.83
+    },
+    "experiment_01": {
+      "query": "Error signals: Access Denied, Fatal/Panic\nAffected components: Kubernetes\nCategory: Authentication\nEnvironment: Staging\nDiagnostic evidence: 2024-01-24T18:55:00Z ERROR vault-agent: failed to renew token: [REDACTED] Forbidden | 2024-01-24T18:55:05Z ERROR app-container: Failed to retrieve secret from Vault: 403 Forbidden path=secret/data/prod/db-credentials",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-379",
+          "title": "Secret Injection Failure Prevented Newly Deployed Applications from Starting",
+          "similarity": 0.7666,
+          "distance": 0.2334
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-063",
+          "title": "Vault Auto-Unseal Failure Blocks Application Secret Retrieval Fleet-Wide",
+          "similarity": 0.7453,
+          "distance": 0.2547
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-257",
+          "title": "Kubernetes Secret Not Mounted",
+          "similarity": 0.7323,
+          "distance": 0.2677
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-322",
+          "title": "CrashLoopBackOff Triggered by Invalid Environment Variable Configuration",
+          "similarity": 0.7203,
+          "distance": 0.2797
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-264",
+          "title": "Kubernetes ImagePullBackOff",
+          "similarity": 0.6885,
+          "distance": 0.3115
+        }
+      ],
+      "retrieval_time_ms": 22.96
+    }
+  },
+  {
+    "case_id": "EV-011",
+    "baseline": {
+      "query": "Signals: CrashLoopBackOff, OOMKilled, Bad Gateway / Unavailable. Components: Kubernetes, Ingress / NGINX. Category: Kubernetes. Service: HTTP\nINFO istio-proxy: upstream connect error or disconnect/reset before headers. reset reason: connection failure\nERROR notification-service: HTTP 503 from email-gateway. Retrying (1/3)\nERROR notification-service: HTTP 503 from email-gateway. Retrying (2/3)\nERROR notification-service: HTTP 503 from email-gateway. All retries exhausted\nWARN notification-service: circuit breaker for email-gateway transitioning to OPEN\nMetrics: email-gateway pod count: desired=3 ready=0. Pod events: Back-off restarting failed container. CrashLoopBackOff. Exit code: 137 (OOMKilled). email-gateway memory limit: 256Mi. email-gateway memory usage at crash: 256Mi. CrashLoop started after deploy of v2.3.1 at 09:52.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "CUR-006",
+          "title": "NGINX Ingress 502 Bad Gateway After Backend Pod Rotation",
+          "similarity": 0.7394,
+          "distance": 0.2606
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.738,
+          "distance": 0.262
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.7108,
+          "distance": 0.2892
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-001",
+          "title": "Production Kubernetes Cluster - Pods CrashLooping",
+          "similarity": 0.7068,
+          "distance": 0.2932
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-012",
+          "title": "Checkout Service Pods Repeatedly OOMKilled After Deploy",
+          "similarity": 0.7045,
+          "distance": 0.2955
+        }
+      ],
+      "retrieval_time_ms": 42.38
+    },
+    "experiment_01": {
+      "query": "Error signals: CrashLoopBackOff, OOMKilled, Bad Gateway / Unavailable\nAffected components: Kubernetes, Ingress / NGINX\nCategory: Kubernetes\nService: HTTP\nDiagnostic evidence: 2024-01-25T10:00:01Z ERROR notification-service: HTTP 503 from email-gateway. Retrying (1/3) | 2024-01-25T10:00:03Z ERROR notification-service: HTTP 503 from email-gateway. Retrying (2/3) | 2024-01-25T10:00:05Z ERROR notification-service: HTTP 503 from email-gateway. All retries exhausted | Metrics: email-gateway pod count: desired=3 ready=0. Pod events: Back-off restarting failed container. CrashLoopBackOff. Exit code: 137 (OOMKilled). email-gateway memory limit: 256Mi. email-gateway memory usage at crash: 256Mi. CrashLoop started after deploy of v2.3.1 at 09:52.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "CUR-006",
+          "title": "NGINX Ingress 502 Bad Gateway After Backend Pod Rotation",
+          "similarity": 0.7393,
+          "distance": 0.2607
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-001",
+          "title": "Production Kubernetes Cluster - Pods CrashLooping",
+          "similarity": 0.7377,
+          "distance": 0.2623
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.7355,
+          "distance": 0.2645
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-012",
+          "title": "Checkout Service Pods Repeatedly OOMKilled After Deploy",
+          "similarity": 0.7324,
+          "distance": 0.2676
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-304",
+          "title": "Kubernetes Memory Limit Exceeded Causing CrashLoopBackOff",
+          "similarity": 0.7292,
+          "distance": 0.2708
+        }
+      ],
+      "retrieval_time_ms": 37.41
+    }
+  },
+  {
+    "case_id": "EV-012",
+    "baseline": {
+      "query": "Signals: Pod Evicted, Node NotReady. Components: Kubernetes. Category: Kubernetes\nWARN prometheus: scrape target unreachable: http://10.0.5.22:9090/metrics\nINFO kube-controller: Node k8s-master-01 not ready: Kubelet stopped posting node status\nINFO kube-controller: Marking node k8s-master-01 as NotReady\nINFO kube-controller: Evicting pods from node k8s-master-01 due to NotReady taint\nINFO kube-scheduler: Rescheduling 14 pods to remaining nodes\nWARN kube-scheduler: Insufficient CPU on k8s-worker-01 k8s-worker-02 to fit all evicted pods\nWARN kube-scheduler: 7 pods remain Pending\nNode metrics at time of failure: k8s-master-01 CPU=98%, load average=47.3 (8-core node). Prior to failure: etcd compaction job ran at 02:28:00Z consuming 100% CPU for 110 seconds.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-325",
+          "title": "Worker Node Entered NotReady State Following Container Runtime Failure",
+          "similarity": 0.7836,
+          "distance": 0.2164
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-066",
+          "title": "Kubernetes Node Memory Pressure Evicting Critical Pods",
+          "similarity": 0.7749,
+          "distance": 0.2251
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-265",
+          "title": "Kubernetes Node NotReady",
+          "similarity": 0.765,
+          "distance": 0.235
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-331",
+          "title": "Kubernetes Scheduler Failed to Place Pods Due to Resource Constraints",
+          "similarity": 0.755,
+          "distance": 0.245
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.7494,
+          "distance": 0.2506
+        }
+      ],
+      "retrieval_time_ms": 38.39
+    },
+    "experiment_01": {
+      "query": "Error signals: Pod Evicted, Node NotReady\nAffected components: Kubernetes\nCategory: Kubernetes",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-265",
+          "title": "Kubernetes Node NotReady",
+          "similarity": 0.7544,
+          "distance": 0.2456
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-066",
+          "title": "Kubernetes Node Memory Pressure Evicting Critical Pods",
+          "similarity": 0.7481,
+          "distance": 0.2519
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-109",
+          "title": "Node Memory Pressure Causing Pod Evictions",
+          "similarity": 0.7417,
+          "distance": 0.2583
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.7332,
+          "distance": 0.2668
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-325",
+          "title": "Worker Node Entered NotReady State Following Container Runtime Failure",
+          "similarity": 0.7302,
+          "distance": 0.2698
+        }
+      ],
+      "retrieval_time_ms": 22.41
+    }
+  },
+  {
+    "case_id": "EV-013",
+    "baseline": {
+      "query": "Signals: Timeout. Category: Networking\nERROR rabbitmq: memory alarm set - producers blocked\nWARN rabbitmq: vm_memory_high_watermark reached: 0.4 of available memory\nWARN order-producer: Failed to publish message to queue order.created: blocked by broker\nWARN order-producer: Blocking publish call, waiting for broker to unblock\nERROR api-gateway: Request timeout after 30000ms on POST /api/orders (downstream blocked on RabbitMQ publish)\nCRIT PagerDuty: Order creation error rate 89%\nQueue metrics: order.processing queue depth: 2,400,000 messages. Consumer count on order.processing: 0. Last consumer disconnect: 2024-01-27T15:05:00Z. DLQ order.processing.dlq: 0 messages.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-045",
+          "title": "RabbitMQ Queue Backlog From Consumer Crash Loop on Email Delivery Service",
+          "similarity": 0.7051,
+          "distance": 0.2949
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-057",
+          "title": "RabbitMQ Queue Buildup From Crash-Looping Consumer Service",
+          "similarity": 0.6652,
+          "distance": 0.3348
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-086",
+          "title": "RabbitMQ Queue Mirroring Failure Causing Message Loss",
+          "similarity": 0.6278,
+          "distance": 0.3722
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-277",
+          "title": "Memory Exhaustion from Unbounded Request Queue",
+          "similarity": 0.5646,
+          "distance": 0.4354
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-024",
+          "title": "AWS Lambda Function Throttling Causing Order Notification Delays",
+          "similarity": 0.5399,
+          "distance": 0.4601
+        }
+      ],
+      "retrieval_time_ms": 31.33
+    },
+    "experiment_01": {
+      "query": "Error signals: Timeout\nCategory: Networking\nDiagnostic evidence: 2024-01-27T15:10:30Z ERROR api-gateway: Request timeout after 30000ms on POST /api/orders (downstream blocked on RabbitMQ publish) | 2024-01-27T15:10:30Z CRIT PagerDuty: Order creation error rate 89%",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-057",
+          "title": "RabbitMQ Queue Buildup From Crash-Looping Consumer Service",
+          "similarity": 0.6303,
+          "distance": 0.3697
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-045",
+          "title": "RabbitMQ Queue Backlog From Consumer Crash Loop on Email Delivery Service",
+          "similarity": 0.6261,
+          "distance": 0.3739
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-235",
+          "title": "Gateway Request Timeout Misconfiguration",
+          "similarity": 0.625,
+          "distance": 0.375
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-058",
+          "title": "Intermittent 502 Errors From NGINX Upstream Timeout Misconfiguration",
+          "similarity": 0.5962,
+          "distance": 0.4038
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-350",
+          "title": "Upstream Service Timeout Triggered Widespread HTTP 504 Gateway Errors",
+          "similarity": 0.5897,
+          "distance": 0.4103
+        }
+      ],
+      "retrieval_time_ms": 21.66
+    }
+  },
+  {
+    "case_id": "EV-014",
+    "baseline": {
+      "query": "Components: CI/CD. Category: Deployment. Service: All\nINFO traefik: Configuration change detected, reloading\nINFO traefik: New configuration applied\nERROR traefik: 404 Not Found: /api/v2/users (no route matched)\nERROR traefik: 404 Not Found: /api/v2/orders (no route matched)\nCRIT alert: API error rate spiked to 100% across all /api/v2/ endpoints\nERROR mobile-app: All API calls returning 404\nConfig diff (applied at 09:45:00Z): Rule changed from 'PathPrefix(`/api/v2`)' to 'PathPrefix(`/api/v3`)'. Commit: fix routing for v3 migration. Author: dev-pipeline. No manual review - auto-applied from GitOps pipeline.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-157",
+          "title": "Incorrect Routing Rule Sending Traffic to Deprecated Service",
+          "similarity": 0.512,
+          "distance": 0.488
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-210",
+          "title": "Configuration Drift After Deployment",
+          "similarity": 0.4929,
+          "distance": 0.5071
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-179",
+          "title": "Canary Deployment Skipped Due to Pipeline Misconfiguration",
+          "similarity": 0.4921,
+          "distance": 0.5079
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-378",
+          "title": "Infrastructure as Code Deployment Drift Caused Production Configuration Inconsistency",
+          "similarity": 0.486,
+          "distance": 0.514
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-377",
+          "title": "CI/CD Pipeline Artifact Version Mismatch Deployed Incompatible Application Build",
+          "similarity": 0.4819,
+          "distance": 0.5181
+        }
+      ],
+      "retrieval_time_ms": 72.5
+    },
+    "experiment_01": {
+      "query": "Affected components: CI/CD\nCategory: Deployment\nService: All\nEnvironment: Development\nDiagnostic evidence: 2024-01-28T09:45:03Z CRIT alert: API error rate spiked to 100% across all /api/v2/ endpoints",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-178",
+          "title": "Bad Deployment Rollout Causing Full Service Outage",
+          "similarity": 0.5782,
+          "distance": 0.4218
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-210",
+          "title": "Configuration Drift After Deployment",
+          "similarity": 0.5773,
+          "distance": 0.4227
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-377",
+          "title": "CI/CD Pipeline Artifact Version Mismatch Deployed Incompatible Application Build",
+          "similarity": 0.5477,
+          "distance": 0.4523
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-380",
+          "title": "Feature Flag Misconfiguration Exposed Incomplete Production Functionality",
+          "similarity": 0.5423,
+          "distance": 0.4577
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-179",
+          "title": "Canary Deployment Skipped Due to Pipeline Misconfiguration",
+          "similarity": 0.5373,
+          "distance": 0.4627
+        }
+      ],
+      "retrieval_time_ms": 18.04
+    }
+  },
+  {
+    "case_id": "EV-015",
+    "baseline": {
+      "query": "Signals: TLS/Certificate Error. Components: Kubernetes, Ingress / NGINX, DNS. Category: DNS\nINFO cert-manager: Attempting to renew certificate for domain api.example.com\nERROR cert-manager: ACME challenge failed: DNS-01 challenge: DNS TXT record _acme-challenge.api.example.com not found\nERROR cert-manager: Certificate renewal failed for api.example.com\nWARN cert-manager: Certificate api.example.com expires in 2 days\nERROR nginx-ingress: SSL certificate for api.example.com expired\nERROR client: SSL certificate has expired - all HTTPS traffic to api.example.com failing\nNote: DNS provider API key stored in Kubernetes secret cert-manager-dns-credentials was rotated on 2024-01-28T16:00:00Z but the secret in the cluster was not updated.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-055",
+          "title": "Public API Outage Due to Unnoticed SSL Certificate Expiry on Ingress Controller",
+          "similarity": 0.8263,
+          "distance": 0.1737
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-005",
+          "title": "Nginx Ingress - SSL Certificate Renewal Failed",
+          "similarity": 0.8012,
+          "distance": 0.1988
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-134",
+          "title": "Node Not Ready Due to Kubelet Certificate Expiry",
+          "similarity": 0.7246,
+          "distance": 0.2754
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-064",
+          "title": "Site-Wide Outage From Expired TLS Certificate on Primary Ingress",
+          "similarity": 0.7023,
+          "distance": 0.2977
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-352",
+          "title": "Expired TLS Certificate on API Gateway Interrupted Secure Client Connections",
+          "similarity": 0.674,
+          "distance": 0.326
+        }
+      ],
+      "retrieval_time_ms": 38.59
+    },
+    "experiment_01": {
+      "query": "Error signals: TLS/Certificate Error\nAffected components: Kubernetes, Ingress / NGINX, DNS\nCategory: DNS",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-055",
+          "title": "Public API Outage Due to Unnoticed SSL Certificate Expiry on Ingress Controller",
+          "similarity": 0.6865,
+          "distance": 0.3135
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-005",
+          "title": "Nginx Ingress - SSL Certificate Renewal Failed",
+          "similarity": 0.6787,
+          "distance": 0.3213
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-256",
+          "title": "Kubernetes DNS Service Failure",
+          "similarity": 0.6721,
+          "distance": 0.3279
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-260",
+          "title": "Kubernetes Ingress Routing Failure",
+          "similarity": 0.6635,
+          "distance": 0.3365
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-327",
+          "title": "CoreDNS Failure Disrupted Internal Service Discovery Across Cluster",
+          "similarity": 0.6465,
+          "distance": 0.3535
+        }
+      ],
+      "retrieval_time_ms": 13.24
+    }
+  },
+  {
+    "case_id": "EV-016",
+    "baseline": {
+      "query": "Signals: Connection Refused. Components: Kubernetes. Category: Kubernetes. Service: 8080\nWARN kube-proxy: Failed to execute iptables-restore: exit status 1\nWARN kube-proxy: retrying iptables-restore in 2s\nWARN kube-proxy: Failed to execute iptables-restore: exit status 1\nERROR pod/frontend-7d8c9f-lm2n: connection refused to service/backend-svc:8080 (repeated x2)\nHost-level: iptables -L output is empty on k8s-worker-03. iptables rules count: 0. Normal rule count: ~850. Event: Security team ran iptables -F on k8s-worker-03 at 14:20:00Z as part of a manual security audit procedure.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.6323,
+          "distance": 0.3677
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-263",
+          "title": "Kubernetes Service Selector Misconfiguration",
+          "similarity": 0.6192,
+          "distance": 0.3808
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-260",
+          "title": "Kubernetes Ingress Routing Failure",
+          "similarity": 0.5986,
+          "distance": 0.4014
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.5972,
+          "distance": 0.4028
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-135",
+          "title": "Webhook Timeout Blocking All Pod Creation",
+          "similarity": 0.5881,
+          "distance": 0.4119
+        }
+      ],
+      "retrieval_time_ms": 34.46
+    },
+    "experiment_01": {
+      "query": "Error signals: Connection Refused\nAffected components: Kubernetes\nCategory: Kubernetes\nService: 8080\nDiagnostic evidence: 2024-01-30T14:22:30Z ERROR pod/frontend-7d8c9f-lm2n: connection refused to service/backend-svc:8080 | 2024-01-30T14:22:31Z ERROR pod/frontend-7d8c9f-lm2n: connection refused to service/backend-svc:8080",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-263",
+          "title": "Kubernetes Service Selector Misconfiguration",
+          "similarity": 0.6978,
+          "distance": 0.3022
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.6859,
+          "distance": 0.3141
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-256",
+          "title": "Kubernetes DNS Service Failure",
+          "similarity": 0.6422,
+          "distance": 0.3578
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.6416,
+          "distance": 0.3584
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-260",
+          "title": "Kubernetes Ingress Routing Failure",
+          "similarity": 0.6356,
+          "distance": 0.3644
+        }
+      ],
+      "retrieval_time_ms": 25.42
+    }
+  },
+  {
+    "case_id": "EV-017",
+    "baseline": {
+      "query": "Components: AWS, Load Balancer. Category: Load Balancer\nINFO aws-alb: Target group tg-api-prod health check status: healthy=4 unhealthy=0 (repeated x2)\nCRIT PagerDuty: API latency p99 increased from 120ms to 8400ms\nINFO aws-alb: Target group tg-api-prod health check status: healthy=4 unhealthy=0\nERROR api: DB query SELECT * FROM user_sessions WHERE session_token=? execution time: 42000ms\nMetrics: api_request_count normal. All 4 targets healthy per ALB. CPU: 12%. Memory: 34%. Network: normal. DB query plan changed at 08:52: index scan replaced by full table scan on user_sessions (table size: 180M rows). user_sessions table was ANALYZED at 08:50 which updated statistics.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-275",
+          "title": "CPU Saturation from Expensive Report Generation",
+          "similarity": 0.5449,
+          "distance": 0.4551
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-381",
+          "title": "Load Balancer Health Check Misconfiguration Removed Healthy Backend Servers",
+          "similarity": 0.5437,
+          "distance": 0.4563
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-031",
+          "title": "ECS Service Stuck in Deployment Rollback Loop After Health Check Change",
+          "similarity": 0.5295,
+          "distance": 0.4705
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-099",
+          "title": "Slow Queries Degrading Checkout Performance",
+          "similarity": 0.5269,
+          "distance": 0.4731
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-074",
+          "title": "Lambda Concurrency Limit Throttling Checkout Requests",
+          "similarity": 0.5242,
+          "distance": 0.4758
+        }
+      ],
+      "retrieval_time_ms": 41.75
+    },
+    "experiment_01": {
+      "query": "Affected components: AWS, Load Balancer\nCategory: Load Balancer\nDiagnostic evidence: 2024-01-31T09:00:00Z CRIT PagerDuty: API latency p99 increased from 120ms to 8400ms | 2024-01-31T09:00:01Z ERROR api: DB query SELECT * FROM user_sessions WHERE session_token=? execution time: 42000ms",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-074",
+          "title": "Lambda Concurrency Limit Throttling Checkout Requests",
+          "similarity": 0.579,
+          "distance": 0.421
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-187",
+          "title": "Uneven Traffic Distribution Overloading Single Backend",
+          "similarity": 0.5757,
+          "distance": 0.4243
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-099",
+          "title": "Slow Queries Degrading Checkout Performance",
+          "similarity": 0.5648,
+          "distance": 0.4352
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-041",
+          "title": "CloudFront Cache Invalidation Storm Overwhelms Origin Servers",
+          "similarity": 0.5643,
+          "distance": 0.4357
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-027",
+          "title": "EC2 Instances Unreachable After Security Group Automation Error",
+          "similarity": 0.5628,
+          "distance": 0.4372
+        }
+      ],
+      "retrieval_time_ms": 23.0
+    }
+  },
+  {
+    "case_id": "EV-018",
+    "baseline": {
+      "query": "Signals: Timeout, DNS Failure. Components: Kubernetes, DNS. Category: DNS. Service: dial\nERROR coredns: Failed to forward request: i/o timeout querying upstream 8.8.8.8:53 (repeated x2)\nERROR pod/checkout-svc: dial tcp: lookup payment-gateway.external.com on 10.96.0.10:53: i/o timeout\nERROR checkout-svc: Payment gateway DNS resolution failed\nERROR checkout-svc: HTTP call to payment gateway failed: no such host\nNetworking: Internal service resolution (service.namespace.svc.cluster.local) working normally. Only external DNS resolution failing. Network policy change applied at 20:12: added egress deny rule to coredns namespace for port 53 to external IPs.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-327",
+          "title": "CoreDNS Failure Disrupted Internal Service Discovery Across Cluster",
+          "similarity": 0.8154,
+          "distance": 0.1846
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-256",
+          "title": "Kubernetes DNS Service Failure",
+          "similarity": 0.7705,
+          "distance": 0.2295
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-136",
+          "title": "DNS Resolution Failures Between Microservices",
+          "similarity": 0.7221,
+          "distance": 0.2779
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-389",
+          "title": "Split-Horizon DNS Misconfiguration Routed Internal Services to Public Endpoints",
+          "similarity": 0.6437,
+          "distance": 0.3563
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-260",
+          "title": "Kubernetes Ingress Routing Failure",
+          "similarity": 0.6199,
+          "distance": 0.3801
+        }
+      ],
+      "retrieval_time_ms": 37.47
+    },
+    "experiment_01": {
+      "query": "Error signals: Timeout, DNS Failure\nAffected components: Kubernetes, DNS\nCategory: DNS\nService: dial\nDiagnostic evidence: 2024-02-01T20:15:00Z ERROR coredns: Failed to forward request: i/o timeout querying upstream 8.8.8.8:53 | 2024-02-01T20:15:01Z ERROR coredns: Failed to forward request: i/o timeout querying upstream 8.8.8.8:53 | 2024-02-01T20:15:02Z ERROR pod/checkout-svc: dial tcp: lookup payment-gateway.external.com on 10.96.0.10:53: i/o timeout",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-327",
+          "title": "CoreDNS Failure Disrupted Internal Service Discovery Across Cluster",
+          "similarity": 0.8207,
+          "distance": 0.1793
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-256",
+          "title": "Kubernetes DNS Service Failure",
+          "similarity": 0.7553,
+          "distance": 0.2447
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-136",
+          "title": "DNS Resolution Failures Between Microservices",
+          "similarity": 0.7393,
+          "distance": 0.2607
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-260",
+          "title": "Kubernetes Ingress Routing Failure",
+          "similarity": 0.6492,
+          "distance": 0.3508
+        },
+        {
+          "rank": 5,
+          "incident_id": "CUR-006",
+          "title": "NGINX Ingress 502 Bad Gateway After Backend Pod Rotation",
+          "similarity": 0.6406,
+          "distance": 0.3594
+        }
+      ],
+      "retrieval_time_ms": 31.34
+    }
+  },
+  {
+    "case_id": "EV-019",
+    "baseline": {
+      "query": "Signals: Replication Lag. Components: PostgreSQL. Category: Database. Service: query\nINFO backup-job: Starting nightly database backup\nINFO backup-job: Connecting to postgres-primary:5432\nWARN postgres-primary: checkpoint occurring too frequently (every 30s), consider increasing max_wal_size\nERROR replication: replica postgres-replica-01 replication lag: 45320ms\nERROR replication: replica postgres-replica-02 replication lag: 61000ms\nCRIT alert: PostgreSQL replication lag critical on both replicas\nERROR read-replica-service: query error: ERROR: canceling statement due to conflict with recovery\nMetrics: I/O throughput on postgres-primary: 450MB/s (baseline 20MB/s during nightly window). pg_dump process CPU: 95% single core. WAL generation rate: 180MB/s.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-037",
+          "title": "Stale Read Data Served to Users Due to PostgreSQL Streaming Replication Lag",
+          "similarity": 0.7539,
+          "distance": 0.2461
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-081",
+          "title": "PostgreSQL Replication Lag From Long-Running Autovacuum",
+          "similarity": 0.7316,
+          "distance": 0.2684
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-036",
+          "title": "RDS Failover Causes Prolonged Replication Lag and Stale Reads",
+          "similarity": 0.6793,
+          "distance": 0.3207
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-294",
+          "title": "Database Replication Lag",
+          "similarity": 0.6248,
+          "distance": 0.3752
+        },
+        {
+          "rank": 5,
+          "incident_id": "CUR-003",
+          "title": "PostgreSQL Connection Exhaustion: Too Many Connections",
+          "similarity": 0.5958,
+          "distance": 0.4042
+        }
+      ],
+      "retrieval_time_ms": 40.97
+    },
+    "experiment_01": {
+      "query": "Error signals: Replication Lag\nAffected components: PostgreSQL\nCategory: Database\nService: query\nDiagnostic evidence: 2024-02-02T06:01:00Z ERROR replication: replica postgres-replica-01 replication lag: 45320ms | 2024-02-02T06:01:30Z ERROR replication: replica postgres-replica-02 replication lag: 61000ms | 2024-02-02T06:02:00Z CRIT alert: PostgreSQL replication lag critical on both replicas | Metrics: I/O throughput on postgres-primary: 450MB/s (baseline 20MB/s during nightly window). pg_dump process CPU: 95% single core. WAL generation rate: 180MB/s.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-037",
+          "title": "Stale Read Data Served to Users Due to PostgreSQL Streaming Replication Lag",
+          "similarity": 0.7699,
+          "distance": 0.2301
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-081",
+          "title": "PostgreSQL Replication Lag From Long-Running Autovacuum",
+          "similarity": 0.7492,
+          "distance": 0.2508
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-036",
+          "title": "RDS Failover Causes Prolonged Replication Lag and Stale Reads",
+          "similarity": 0.6883,
+          "distance": 0.3117
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-294",
+          "title": "Database Replication Lag",
+          "similarity": 0.6297,
+          "distance": 0.3703
+        },
+        {
+          "rank": 5,
+          "incident_id": "CUR-003",
+          "title": "PostgreSQL Connection Exhaustion: Too Many Connections",
+          "similarity": 0.5718,
+          "distance": 0.4282
+        }
+      ],
+      "retrieval_time_ms": 34.2
+    }
+  },
+  {
+    "case_id": "EV-020",
+    "baseline": {
+      "query": "Components: Kubernetes, AWS. Category: Kubernetes. Service: worker-pool\nINFO k8s: HPA scaling deployment/worker-pool from 5 to 20 replicas\nINFO k8s: HPA scaling deployment/worker-pool from 20 to 50 replicas\nERROR kube-scheduler: 30 pods Pending: Insufficient memory on all nodes\nERROR cluster-autoscaler: Failed to add node: EC2 instance launch failed: InsufficientInstanceCapacity for m5.2xlarge in us-east-1a\nERROR cluster-autoscaler: Retrying with m5.2xlarge in us-east-1b: InsufficientInstanceCapacity\nERROR cluster-autoscaler: All configured instance types exhausted in all configured AZs\nCRIT alert: 30 worker pods stuck Pending. Job queue depth: 94,000 messages. Processing rate dropped from 2000/s to 500/s.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-034",
+          "title": "EKS Cluster Autoscaler Stopped Scaling After IAM Policy Update",
+          "similarity": 0.8157,
+          "distance": 0.1843
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-331",
+          "title": "Kubernetes Scheduler Failed to Place Pods Due to Resource Constraints",
+          "similarity": 0.7422,
+          "distance": 0.2578
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-026",
+          "title": "ECS Task Placement Failures Due to Insufficient CPU Reservation on Cluster",
+          "similarity": 0.7341,
+          "distance": 0.2659
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-261",
+          "title": "Kubernetes Horizontal Autoscaler Failure",
+          "similarity": 0.7303,
+          "distance": 0.2697
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-028",
+          "title": "EKS Node Group Autoscaling Failure Due to Missing IAM Trust Policy Update",
+          "similarity": 0.7272,
+          "distance": 0.2728
+        }
+      ],
+      "retrieval_time_ms": 39.23
+    },
+    "experiment_01": {
+      "query": "Affected components: Kubernetes, AWS\nCategory: Kubernetes\nService: worker-pool",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.6554,
+          "distance": 0.3446
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-325",
+          "title": "Worker Node Entered NotReady State Following Container Runtime Failure",
+          "similarity": 0.6472,
+          "distance": 0.3528
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-265",
+          "title": "Kubernetes Node NotReady",
+          "similarity": 0.6451,
+          "distance": 0.3549
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-331",
+          "title": "Kubernetes Scheduler Failed to Place Pods Due to Resource Constraints",
+          "similarity": 0.6135,
+          "distance": 0.3865
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.6055,
+          "distance": 0.3945
+        }
+      ],
+      "retrieval_time_ms": 14.67
+    }
+  },
+  {
+    "case_id": "EV-021",
+    "baseline": {
+      "query": "Signals: Disk Full. Components: Kubernetes. Category: Storage\nWARN prometheus: TSDB head truncation failed: failed to truncate block: rename /data/prometheus/wal/.tmp-for-mmap-chunk to /data/prometheus/wal/00007F3: no space left on device\nERROR prometheus: Failed to write WAL record: no space left on device\nWARN alertmanager: Received request from Prometheus but response returned error\nERROR grafana: Failed to query datasource: Error querying Prometheus: internal server error\nStorage metrics: /data/prometheus disk: 100% used. Prometheus retention: 15 days. Actual data span: 15 days. Cardinality: label __name__ count increased from 8,000 to 47,000 metrics in last 48 hours. New deployment added kubernetes_pod_* metrics with per-pod and per-container label combinations totaling 39,000 new series.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-051",
+          "title": "Total Loss of Metrics Ingestion After Prometheus Local Storage Disk Filled",
+          "similarity": 0.7944,
+          "distance": 0.2056
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-008",
+          "title": "Prometheus Monitoring - High Cardinality Causing OOM",
+          "similarity": 0.7576,
+          "distance": 0.2424
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.6651,
+          "distance": 0.3349
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-061",
+          "title": "Prometheus Server OOM From High-Cardinality Metric Explosion",
+          "similarity": 0.6555,
+          "distance": 0.3445
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-090",
+          "title": "Prometheus Remote Write Buffer Overflow Dropping Metrics",
+          "similarity": 0.651,
+          "distance": 0.349
+        }
+      ],
+      "retrieval_time_ms": 42.0
+    },
+    "experiment_01": {
+      "query": "Error signals: Disk Full\nAffected components: Kubernetes\nCategory: Storage\nDiagnostic evidence: 2024-02-04T17:30:00Z WARN prometheus: TSDB head truncation failed: failed to truncate block: rename /data/prometheus/wal/.tmp-for-mmap-chunk to /data/prometheus/wal/00007F3: no space left on device | 2024-02-04T17:30:01Z ERROR prometheus: Failed to write WAL record: no space left on device",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-051",
+          "title": "Total Loss of Metrics Ingestion After Prometheus Local Storage Disk Filled",
+          "similarity": 0.7518,
+          "distance": 0.2482
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-360",
+          "title": "Storage Volume Capacity Exhaustion Prevented Critical Write Operations",
+          "similarity": 0.6546,
+          "distance": 0.3454
+        },
+        {
+          "rank": 3,
+          "incident_id": "CUR-010",
+          "title": "EKS Node NotReady Due to Disk Pressure from Container Logs",
+          "similarity": 0.6533,
+          "distance": 0.3467
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-008",
+          "title": "Prometheus Monitoring - High Cardinality Causing OOM",
+          "similarity": 0.6372,
+          "distance": 0.3628
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-328",
+          "title": "etcd Storage Quota Exhaustion Disrupted Kubernetes Control Plane Operations",
+          "similarity": 0.6066,
+          "distance": 0.3934
+        }
+      ],
+      "retrieval_time_ms": 29.27
+    }
+  },
+  {
+    "case_id": "EV-022",
+    "baseline": {
+      "query": "Signals: Timeout, Bad Gateway / Unavailable. Components: Kubernetes, Ingress / NGINX. Category: Kubernetes. Service: api-server-5c6d8f\nERROR istio-pilot: Error pushing update to sidecar proxy on pod/api-server-5c6d8f-rp3n2: context deadline exceeded\nWARN istio-pilot: xDS push took 47s for 1200 endpoints\nERROR pod/api-server-5c6d8f-rp3n2: upstream connect error: 503, envoy has not received any endpoints for cluster outbound|8080||user-service.default.svc.cluster.local\nERROR pod/api-server-5c6d8f-rp3n2: 503 on call to user-service\nIstiod metrics: connected_clients=1200. push_duration_p99=47s. xds_push_errors_total increased by 240 in last 10 min. Cluster size increased from 200 to 1200 endpoints in last 2 hours due to load test that created 1000 short-lived pods.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-089",
+          "title": "Istio Sidecar Injection Failure Breaking mTLS Between Services",
+          "similarity": 0.7627,
+          "distance": 0.2373
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.712,
+          "distance": 0.288
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-050",
+          "title": "Service Mesh Traffic Failures Due to Istio Sidecar Injection Failure After Webhook Misconfiguration",
+          "similarity": 0.7105,
+          "distance": 0.2895
+        },
+        {
+          "rank": 4,
+          "incident_id": "CUR-006",
+          "title": "NGINX Ingress 502 Bad Gateway After Backend Pod Rotation",
+          "similarity": 0.71,
+          "distance": 0.29
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.6894,
+          "distance": 0.3106
+        }
+      ],
+      "retrieval_time_ms": 42.47
+    },
+    "experiment_01": {
+      "query": "Error signals: Timeout, Bad Gateway / Unavailable\nAffected components: Kubernetes, Ingress / NGINX\nCategory: Kubernetes\nService: api-server-5c6d8f",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "CUR-006",
+          "title": "NGINX Ingress 502 Bad Gateway After Backend Pod Rotation",
+          "similarity": 0.753,
+          "distance": 0.247
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-260",
+          "title": "Kubernetes Ingress Routing Failure",
+          "similarity": 0.7433,
+          "distance": 0.2567
+        },
+        {
+          "rank": 3,
+          "incident_id": "CUR-001",
+          "title": "EKS Pod CrashLoopBackOff After Missing Secret Key",
+          "similarity": 0.7107,
+          "distance": 0.2893
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.7057,
+          "distance": 0.2943
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-256",
+          "title": "Kubernetes DNS Service Failure",
+          "similarity": 0.6717,
+          "distance": 0.3283
+        }
+      ],
+      "retrieval_time_ms": 17.89
+    }
+  },
+  {
+    "case_id": "EV-023",
+    "baseline": {
+      "query": "Components: Kubernetes. Category: Kubernetes\nINFO fluentd: rotating log file /var/log/containers/app.log\nERROR fluentd: failed to open /var/log/containers/app.log: No such file or directory\nWARN fluentd: waiting for log file to reappear\nWARN log-monitoring: no logs received from app-service for 60 seconds\nWARN log-monitoring: no logs received from app-service for 300 seconds\nCRIT alert: app-service logs missing for 10 minutes\nService health: app-service pods: 3/3 running. API health check: passing. Response times: normal. No errors in APM. App is functioning normally. fluentd was restarted at 13:40 for a configuration update and tail plugin position file was deleted as part of cleanup.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.6548,
+          "distance": 0.3452
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.64,
+          "distance": 0.36
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-266",
+          "title": "Kubernetes Pod CrashLoopBackOff",
+          "similarity": 0.6144,
+          "distance": 0.3856
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-325",
+          "title": "Worker Node Entered NotReady State Following Container Runtime Failure",
+          "similarity": 0.5885,
+          "distance": 0.4115
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-329",
+          "title": "StatefulSet Rolling Update Stalled Due to Failed Database Migration",
+          "similarity": 0.5855,
+          "distance": 0.4145
+        }
+      ],
+      "retrieval_time_ms": 36.34
+    },
+    "experiment_01": {
+      "query": "Affected components: Kubernetes\nCategory: Kubernetes",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.6233,
+          "distance": 0.3767
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.6076,
+          "distance": 0.3924
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-265",
+          "title": "Kubernetes Node NotReady",
+          "similarity": 0.5858,
+          "distance": 0.4142
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-325",
+          "title": "Worker Node Entered NotReady State Following Container Runtime Failure",
+          "similarity": 0.5777,
+          "distance": 0.4223
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-263",
+          "title": "Kubernetes Service Selector Misconfiguration",
+          "similarity": 0.5739,
+          "distance": 0.4261
+        }
+      ],
+      "retrieval_time_ms": 12.29
+    }
+  },
+  {
+    "case_id": "EV-024",
+    "baseline": {
+      "query": "Signals: OOMKilled, Connection Refused. Components: MongoDB. Category: Database\nERROR app-service-01: upstream connection error: failed to connect to mongodb://mongo-primary:27017: connection refused\nERROR app-service-02: upstream connection error: failed to connect to mongodb://mongo-primary:27017: connection refused\nERROR app-service-03: upstream connection error: failed to connect to mongodb://mongo-primary:27017: connection refused\nINFO mongo-replicaset: Election triggered. Candidates: mongo-secondary-01, mongo-secondary-02\nINFO mongo-replicaset: mongo-secondary-01 elected as new PRIMARY\nWARN app-service-01: MongoDB connection re-established to mongo-secondary-01:27017\nWARN app-service-02: MongoDB connection re-established to mongo-secondary-01:27017\nWARN app-service-03: MongoDB connection re-established to mongo-secondary-01:27017\nNote: mongo-primary experienced OOM kill at 22:09:58Z. Downtime window: ~10 seconds during election.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-150",
+          "title": "MongoDB Replica Set Primary Election Causing Write Failures",
+          "similarity": 0.7363,
+          "distance": 0.2637
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-040",
+          "title": "MongoDB Replica Set Split-Brain Condition After Network Partition Between Data Centers",
+          "similarity": 0.6409,
+          "distance": 0.3591
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-062",
+          "title": "ArgoCD Sync Failures After CRD Version Mismatch Causes Config Drift",
+          "similarity": 0.4796,
+          "distance": 0.5204
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-385",
+          "title": "Backend Connection Pool Exhaustion Prevented New Client Requests",
+          "similarity": 0.474,
+          "distance": 0.526
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-083",
+          "title": "MongoDB Missing Index Causing Full Collection Scan CPU Spike",
+          "similarity": 0.4684,
+          "distance": 0.5316
+        }
+      ],
+      "retrieval_time_ms": 45.11
+    },
+    "experiment_01": {
+      "query": "Error signals: OOMKilled, Connection Refused\nAffected components: MongoDB\nCategory: Database\nDiagnostic evidence: 2024-02-07T22:10:00Z ERROR app-service-01: upstream connection error: failed to connect to mongodb://mongo-primary:27017: connection refused | 2024-02-07T22:10:00Z ERROR app-service-02: upstream connection error: failed to connect to mongodb://mongo-primary:27017: connection refused | 2024-02-07T22:10:01Z ERROR app-service-03: upstream connection error: failed to connect to mongodb://mongo-primary:27017: connection refused",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-150",
+          "title": "MongoDB Replica Set Primary Election Causing Write Failures",
+          "similarity": 0.5894,
+          "distance": 0.4106
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-040",
+          "title": "MongoDB Replica Set Split-Brain Condition After Network Partition Between Data Centers",
+          "similarity": 0.5115,
+          "distance": 0.4885
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-058",
+          "title": "Intermittent 502 Errors From NGINX Upstream Timeout Misconfiguration",
+          "similarity": 0.5004,
+          "distance": 0.4996
+        },
+        {
+          "rank": 4,
+          "incident_id": "CUR-006",
+          "title": "NGINX Ingress 502 Bad Gateway After Backend Pod Rotation",
+          "similarity": 0.4879,
+          "distance": 0.5121
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-296",
+          "title": "Database Connection Pool Exhaustion",
+          "similarity": 0.4765,
+          "distance": 0.5235
+        }
+      ],
+      "retrieval_time_ms": 33.38
+    }
+  },
+  {
+    "case_id": "EV-025",
+    "baseline": {
+      "query": "Components: CI/CD. Category: Deployment\nINFO pipeline: Starting ETL job etl-daily-aggregation\nERROR spark-driver: SparkException: Job aborted due to stage failure: Total size of serialized results of 15823 tasks (4.1 GB) is bigger than spark.driver.maxResultSize (4.0 GB)\nERROR spark-driver: Aborting job\nERROR pipeline: ETL job etl-daily-aggregation failed with exit code 1\nERROR data-team-alert: Daily aggregation failed. Dashboard will show stale data.\nContext: ETL job runs daily. Succeeded yesterday with result size 3.8 GB. Input dataset grew from 180M rows to 220M rows overnight due to data onboarding of new customer partition. No code or config change.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-307",
+          "title": "Apache Spark Executor Memory Exhaustion Interrupted ETL Pipeline",
+          "similarity": 0.6922,
+          "distance": 0.3078
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-115",
+          "title": "Memory Exhaustion During Bulk Import Job",
+          "similarity": 0.5675,
+          "distance": 0.4325
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-056",
+          "title": "Silent Data Pipeline Gap From Failed Nightly Cron Job After Timezone Change",
+          "similarity": 0.5357,
+          "distance": 0.4643
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-282",
+          "title": "Memory Exhaustion During Batch Processing",
+          "similarity": 0.5158,
+          "distance": 0.4842
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-360",
+          "title": "Storage Volume Capacity Exhaustion Prevented Critical Write Operations",
+          "similarity": 0.5121,
+          "distance": 0.4879
+        }
+      ],
+      "retrieval_time_ms": 36.09
+    },
+    "experiment_01": {
+      "query": "Affected components: CI/CD\nCategory: Deployment\nEnvironment: Staging\nDiagnostic evidence: 2024-02-08T08:00:01Z ERROR spark-driver: SparkException: Job aborted due to stage failure: Total size of serialized results of 15823 tasks (4.1 GB) is bigger than spark.driver.maxResultSize (4.0 GB) | Context: ETL job runs daily. Succeeded yesterday with result size 3.8 GB. Input dataset grew from 180M rows to 220M rows overnight due to data onboarding of new customer partition. No code or config change.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-307",
+          "title": "Apache Spark Executor Memory Exhaustion Interrupted ETL Pipeline",
+          "similarity": 0.6575,
+          "distance": 0.3425
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-115",
+          "title": "Memory Exhaustion During Bulk Import Job",
+          "similarity": 0.5439,
+          "distance": 0.4561
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-282",
+          "title": "Memory Exhaustion During Batch Processing",
+          "similarity": 0.5158,
+          "distance": 0.4842
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-229",
+          "title": "Storage Volume Capacity Exhaustion",
+          "similarity": 0.5094,
+          "distance": 0.4906
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-360",
+          "title": "Storage Volume Capacity Exhaustion Prevented Critical Write Operations",
+          "similarity": 0.5048,
+          "distance": 0.4952
+        }
+      ],
+      "retrieval_time_ms": 28.92
+    }
+  },
+  {
+    "case_id": "EV-026",
+    "baseline": {
+      "query": "Signals: Throttling. Service: Stripe\nWARN app: Received 429 Too Many Requests from Stripe API\nERROR payment-service: Stripe rate limit exceeded. Retry-After: 60s\nERROR payment-service: Dropping payment request for order ORD-884421\nERROR payment-service: Dropping payment request for order ORD-884422\nERROR payment-service: Stripe rate limit exceeded. Retry-After: 60s (continued)\nMetrics: stripe_api_calls_per_second=180 (limit=100/s). payment-service replicas scaled from 3 to 18 at 16:15 due to traffic spike. Each replica making independent Stripe API calls without shared rate limiting. 15 payment failures in 2 minutes.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-349",
+          "title": "API Gateway Rate Limiting Misconfiguration Blocked Legitimate Client Requests",
+          "similarity": 0.6004,
+          "distance": 0.3996
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-154",
+          "title": "API Gateway Rate Limiting Misfiring on Legitimate Traffic",
+          "similarity": 0.5956,
+          "distance": 0.4044
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-237",
+          "title": "Gateway Rate Limit Misconfiguration",
+          "similarity": 0.5654,
+          "distance": 0.4346
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-353",
+          "title": "Circuit Breaker Misconfiguration Caused Unnecessary Upstream Request Failures",
+          "similarity": 0.5537,
+          "distance": 0.4463
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-095",
+          "title": "Payment API Returning HTTP 503",
+          "similarity": 0.5415,
+          "distance": 0.4585
+        }
+      ],
+      "retrieval_time_ms": 34.59
+    },
+    "experiment_01": {
+      "query": "Error signals: Throttling\nService: Stripe\nDiagnostic evidence: 2024-02-09T16:20:01Z ERROR payment-service: Stripe rate limit exceeded. Retry-After: 60s | 2024-02-09T16:21:00Z ERROR payment-service: Stripe rate limit exceeded. Retry-After: 60s (continued) | Metrics: stripe_api_calls_per_second=180 (limit=100/s). payment-service replicas scaled from 3 to 18 at 16:15 due to traffic spike. Each replica making independent Stripe API calls without shared rate limiting. 15 payment failures in 2 minutes.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-237",
+          "title": "Gateway Rate Limit Misconfiguration",
+          "similarity": 0.5826,
+          "distance": 0.4174
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-349",
+          "title": "API Gateway Rate Limiting Misconfiguration Blocked Legitimate Client Requests",
+          "similarity": 0.5764,
+          "distance": 0.4236
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-154",
+          "title": "API Gateway Rate Limiting Misfiring on Legitimate Traffic",
+          "similarity": 0.5712,
+          "distance": 0.4288
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-095",
+          "title": "Payment API Returning HTTP 503",
+          "similarity": 0.5668,
+          "distance": 0.4332
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-353",
+          "title": "Circuit Breaker Misconfiguration Caused Unnecessary Upstream Request Failures",
+          "similarity": 0.5463,
+          "distance": 0.4537
+        }
+      ],
+      "retrieval_time_ms": 28.52
+    }
+  },
+  {
+    "case_id": "EV-027",
+    "baseline": {
+      "query": "Components: Kubernetes. Category: Kubernetes\nINFO k8s-upgrade: Starting Kubernetes control plane upgrade from 1.27 to 1.28\nINFO k8s-upgrade: Control plane upgraded successfully\nERROR custom-controller: failed to list *v1beta1.MyCustomResource: no kind is registered for the type *v1beta1.MyCustomResource in scheme\nERROR custom-controller: watch error: the server could not find the requested resource\nERROR custom-controller: controller reconcile loop failed, retrying\nNote: MyCustomResource CRD was registered as apiVersion: example.com/v1beta1. In Kubernetes 1.28, v1beta1 for custom resources is removed. The custom controller was not updated before the control plane upgrade. All MyCustomResource objects exist but cannot be reconciled.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-376",
+          "title": "Helm Upgrade Failed Because of Immutable Kubernetes Resource Fields",
+          "similarity": 0.5859,
+          "distance": 0.4141
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.5461,
+          "distance": 0.4539
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-062",
+          "title": "ArgoCD Sync Failures After CRD Version Mismatch Causes Config Drift",
+          "similarity": 0.54,
+          "distance": 0.46
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-263",
+          "title": "Kubernetes Service Selector Misconfiguration",
+          "similarity": 0.5326,
+          "distance": 0.4674
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-329",
+          "title": "StatefulSet Rolling Update Stalled Due to Failed Database Migration",
+          "similarity": 0.5253,
+          "distance": 0.4747
+        }
+      ],
+      "retrieval_time_ms": 39.02
+    },
+    "experiment_01": {
+      "query": "Affected components: Kubernetes\nCategory: Kubernetes",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.6233,
+          "distance": 0.3767
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.6076,
+          "distance": 0.3924
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-265",
+          "title": "Kubernetes Node NotReady",
+          "similarity": 0.5858,
+          "distance": 0.4142
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-325",
+          "title": "Worker Node Entered NotReady State Following Container Runtime Failure",
+          "similarity": 0.5777,
+          "distance": 0.4223
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-263",
+          "title": "Kubernetes Service Selector Misconfiguration",
+          "similarity": 0.5739,
+          "distance": 0.4261
+        }
+      ],
+      "retrieval_time_ms": 14.86
+    }
+  },
+  {
+    "case_id": "EV-028",
+    "baseline": {
+      "query": "Signals: Timeout. Category: Memory. Service: OpenSearch\nCRIT PagerDuty: search-service error rate 76%\nERROR search-service: OpenSearch request failed: ConnectionTimeout after 5000ms (repeated x2)\nINFO opensearch: JVM heap usage: 94% (node: search-data-node-1)\nWARN opensearch: GC overhead limit exceeded on node search-data-node-1\nINFO opensearch: JVM heap usage: 96% (node: search-data-node-2)\nWARN opensearch: GC overhead limit exceeded on node search-data-node-2\nMetrics: OpenSearch cluster status: yellow. Active shards: 847. Query rate: normal. New index mapping deployed at 10:25 with 200 new nested field types. JVM heap was at 55% before mapping deployment.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-311",
+          "title": "Elasticsearch JVM Heap Saturation Caused Search Cluster Instability",
+          "similarity": 0.7186,
+          "distance": 0.2814
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-280",
+          "title": "Insufficient Memory Allocation After Traffic Growth",
+          "similarity": 0.6644,
+          "distance": 0.3356
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-316",
+          "title": "Elasticsearch Aggregation Query Saturated Data Node CPUs",
+          "similarity": 0.6213,
+          "distance": 0.3787
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-208",
+          "title": "Zero-Downtime Deployment Failure",
+          "similarity": 0.5941,
+          "distance": 0.4059
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-270",
+          "title": "CPU Saturation from Traffic Surge",
+          "similarity": 0.5857,
+          "distance": 0.4143
+        }
+      ],
+      "retrieval_time_ms": 38.11
+    },
+    "experiment_01": {
+      "query": "Error signals: Timeout\nCategory: Memory\nService: OpenSearch\nDiagnostic evidence: 2024-02-11T10:30:00Z CRIT PagerDuty: search-service error rate 76% | 2024-02-11T10:30:01Z ERROR search-service: OpenSearch request failed: ConnectionTimeout after 5000ms | 2024-02-11T10:30:02Z ERROR search-service: OpenSearch request failed: ConnectionTimeout after 5000ms | 2024-02-11T10:30:30Z INFO opensearch: JVM heap usage: 94% (node: search-data-node-1) | 2024-02-11T10:30:31Z WARN opensearch: GC overhead limit exceeded on node search-data-node-1 | 2024-02-11T10:30:32Z INFO opensearch: JVM heap usage: 96% (node: search-data-node-2) | 2024-02-11T10:30:32Z WARN opensearch: GC overhead limit exceeded on node search-data-node-2",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-311",
+          "title": "Elasticsearch JVM Heap Saturation Caused Search Cluster Instability",
+          "similarity": 0.6903,
+          "distance": 0.3097
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-280",
+          "title": "Insufficient Memory Allocation After Traffic Growth",
+          "similarity": 0.685,
+          "distance": 0.315
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-270",
+          "title": "CPU Saturation from Traffic Surge",
+          "similarity": 0.5784,
+          "distance": 0.4216
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-269",
+          "title": "CPU Exhaustion from Excessive Garbage Collection",
+          "similarity": 0.5766,
+          "distance": 0.4234
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-278",
+          "title": "Excessive JVM Heap Usage",
+          "similarity": 0.5663,
+          "distance": 0.4337
+        }
+      ],
+      "retrieval_time_ms": 39.73
+    }
+  },
+  {
+    "case_id": "EV-029",
+    "baseline": {
+      "query": "Signals: CrashLoopBackOff, Bad Gateway / Unavailable. Components: Kubernetes, AWS. Category: API Gateway\nERROR aws-elb: Target 10.0.3.45:8080 health check failed: HTTP 200 expected, got 503\nERROR aws-elb: Target 10.0.3.46:8080 health check failed: HTTP 200 expected, got 503\nERROR aws-elb: Target 10.0.3.47:8080 health check failed: HTTP 200 expected, got 503\nINFO aws-elb: All 3 targets deregistered from target group tg-api-prod. No healthy targets.\nERROR api-client: 503 Service Unavailable from ELB (no healthy targets in target group)\nApp logs at 19:44: ERROR api: dependent service config-service is unavailable. Health check endpoint /health returning 503 until config-service responds. config-service: 0/3 pods Ready (CrashLoopBackOff). Exit code: 1. config-service crash reason: ConfigMap config-service-config not found.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.7451,
+          "distance": 0.2549
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-031",
+          "title": "ECS Service Stuck in Deployment Rollback Loop After Health Check Change",
+          "similarity": 0.714,
+          "distance": 0.286
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.6677,
+          "distance": 0.3323
+        },
+        {
+          "rank": 4,
+          "incident_id": "CUR-001",
+          "title": "EKS Pod CrashLoopBackOff After Missing Secret Key",
+          "similarity": 0.6607,
+          "distance": 0.3393
+        },
+        {
+          "rank": 5,
+          "incident_id": "CUR-006",
+          "title": "NGINX Ingress 502 Bad Gateway After Backend Pod Rotation",
+          "similarity": 0.6542,
+          "distance": 0.3458
+        }
+      ],
+      "retrieval_time_ms": 43.62
+    },
+    "experiment_01": {
+      "query": "Error signals: CrashLoopBackOff, Bad Gateway / Unavailable\nAffected components: Kubernetes, AWS\nCategory: API Gateway\nDiagnostic evidence: App logs at 19:44: ERROR api: dependent service config-service is unavailable. Health check endpoint /health returning 503 until config-service responds. config-service: 0/3 pods Ready (CrashLoopBackOff). Exit code: 1. config-service crash reason: ConfigMap config-service-config not found.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.7905,
+          "distance": 0.2095
+        },
+        {
+          "rank": 2,
+          "incident_id": "CUR-001",
+          "title": "EKS Pod CrashLoopBackOff After Missing Secret Key",
+          "similarity": 0.7548,
+          "distance": 0.2452
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-266",
+          "title": "Kubernetes Pod CrashLoopBackOff",
+          "similarity": 0.7504,
+          "distance": 0.2496
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-322",
+          "title": "CrashLoopBackOff Triggered by Invalid Environment Variable Configuration",
+          "similarity": 0.7395,
+          "distance": 0.2605
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-126",
+          "title": "CrashLoopBackOff After ConfigMap Update",
+          "similarity": 0.7335,
+          "distance": 0.2665
+        }
+      ],
+      "retrieval_time_ms": 24.98
+    }
+  },
+  {
+    "case_id": "EV-030",
+    "baseline": {
+      "query": "Signals: Timeout, Unauthorized. Category: Authentication. Service: Token\nINFO cron: Running scheduled token cleanup job\nERROR auth-db: DELETE FROM oauth_tokens WHERE expires_at < NOW() affected 0 rows (expected ~50000)\nWARN auth-db: Table oauth_tokens current row count: 47,000,000\nWARN auth-db: Slow query log: SELECT * FROM oauth_tokens WHERE user_id=? execution time: 8200ms (normal: 12ms)\nERROR auth-service: Token validation timeout after 5000ms for user_id=98234\nERROR api-gateway: 401 Unauthorized (token validation timed out)\nNote: Token cleanup job has not successfully run for 30 days. expires_at column has no index. Auth-db has no VACUUM scheduled. Table bloat estimated at 65%.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-347",
+          "title": "API Key Rotation Failure Interrupted Service-to-Service Authentication",
+          "similarity": 0.5724,
+          "distance": 0.4276
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-341",
+          "title": "Expired OAuth Signing Certificate Caused Widespread Token Validation Failures",
+          "similarity": 0.5437,
+          "distance": 0.4563
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-049",
+          "title": "PostgreSQL Table Bloat From Long-Running Transaction Blocks Vacuum",
+          "similarity": 0.5271,
+          "distance": 0.4729
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-147",
+          "title": "OAuth Token Refresh Loop Locking Out Users",
+          "similarity": 0.5169,
+          "distance": 0.4831
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-346",
+          "title": "Kerberos Ticket Expiration Caused Service-to-Service Authentication Failures",
+          "similarity": 0.5134,
+          "distance": 0.4866
+        }
+      ],
+      "retrieval_time_ms": 36.13
+    },
+    "experiment_01": {
+      "query": "Error signals: Timeout, Unauthorized\nCategory: Authentication\nService: Token\nDiagnostic evidence: 2024-02-13T06:01:00Z WARN auth-db: Slow query log: SELECT * FROM oauth_tokens WHERE user_id=? execution time: 8200ms (normal: 12ms) | 2024-02-13T06:05:00Z ERROR auth-service: Token validation timeout after 5000ms for user_id=98234 | 2024-02-13T06:05:01Z ERROR api-gateway: 401 Unauthorized (token validation timed out)",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-235",
+          "title": "Gateway Request Timeout Misconfiguration",
+          "similarity": 0.6241,
+          "distance": 0.3759
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-341",
+          "title": "Expired OAuth Signing Certificate Caused Widespread Token Validation Failures",
+          "similarity": 0.6205,
+          "distance": 0.3795
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-236",
+          "title": "Gateway Authentication Plugin Failure",
+          "similarity": 0.6197,
+          "distance": 0.3803
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-351",
+          "title": "Invalid JWT Validation Policy Rejected Legitimate API Requests",
+          "similarity": 0.6089,
+          "distance": 0.3911
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-241",
+          "title": "Authentication Database Connection Failure",
+          "similarity": 0.5843,
+          "distance": 0.4157
+        }
+      ],
+      "retrieval_time_ms": 23.35
+    }
+  },
+  {
+    "case_id": "EV-031",
+    "baseline": {
+      "query": "Components: CI/CD. Category: Deployment. Service: elevated\nWARN app: elevated error rate detected (12% errors vs 0.5% baseline)\nERROR api: NullPointerException in UserPreferenceService.getPreferences() line 89 (repeated x2)\nINFO deployment: Deployed user-preference-service v1.4.2 at 13:58\nINFO rollout: v1.4.2 fully rolled out (100% traffic)\nAffected users: 23% of users (those without a preference record). Non-affected users: 77% (have existing preference records). Code diff for v1.4.2: removed null check for user preferences object before accessing fields (line 89). Prior version handled null with default preferences.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-183",
+          "title": "Feature Flag Left Enabled Causing Unintended Behavior",
+          "similarity": 0.434,
+          "distance": 0.566
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-153",
+          "title": "Permission Escalation Bug in Role Assignment",
+          "similarity": 0.4003,
+          "distance": 0.5997
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-286",
+          "title": "Application Memory Leak",
+          "similarity": 0.3927,
+          "distance": 0.6073
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-180",
+          "title": "Database Migration Incompatible with Previous App Version",
+          "similarity": 0.3891,
+          "distance": 0.6109
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-210",
+          "title": "Configuration Drift After Deployment",
+          "similarity": 0.3883,
+          "distance": 0.6117
+        }
+      ],
+      "retrieval_time_ms": 30.65
+    },
+    "experiment_01": {
+      "query": "Affected components: CI/CD\nCategory: Deployment\nService: elevated\nDiagnostic evidence: 2024-02-14T14:00:00Z WARN app: elevated error rate detected (12% errors vs 0.5% baseline)",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-209",
+          "title": "Deployment Rollback Failure",
+          "similarity": 0.5549,
+          "distance": 0.4451
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-377",
+          "title": "CI/CD Pipeline Artifact Version Mismatch Deployed Incompatible Application Build",
+          "similarity": 0.5249,
+          "distance": 0.4751
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-380",
+          "title": "Feature Flag Misconfiguration Exposed Incomplete Production Functionality",
+          "similarity": 0.5171,
+          "distance": 0.4829
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-210",
+          "title": "Configuration Drift After Deployment",
+          "similarity": 0.5014,
+          "distance": 0.4986
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-181",
+          "title": "Deployment Stuck Due to Failed Readiness Probe",
+          "similarity": 0.4972,
+          "distance": 0.5028
+        }
+      ],
+      "retrieval_time_ms": 14.85
+    }
+  },
+  {
+    "case_id": "EV-032",
+    "baseline": {
+      "query": "Components: Kubernetes. Category: Kubernetes. Service: analytics-job-7f8d9c\nWARN node-exporter: CPU iowait=78% on k8s-worker-05\nWARN node-exporter: CPU iowait=82% on k8s-worker-05\nERROR pod/analytics-job-7f8d9c: Processing extremely slow, 10x normal duration\nWARN node-exporter: disk read throughput=450MB/s on k8s-worker-05 (NVMe baseline: 50MB/s)\nWARN: Multiple pods on k8s-worker-05 reporting high latency\nHost iostat: Device: nvme0n1 util=99%. await=340ms (normal <1ms). r/s=1200. wrqm/s=0. 3 analytics pods co-located on k8s-worker-05 each reading large datasets simultaneously. No I/O quotas configured.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-314",
+          "title": "Kubernetes CPU Throttling Reduced Checkout Service Throughput",
+          "similarity": 0.7263,
+          "distance": 0.2737
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-127",
+          "title": "Pods Stuck in Pending Due to Insufficient Resources",
+          "similarity": 0.6941,
+          "distance": 0.3059
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-331",
+          "title": "Kubernetes Scheduler Failed to Place Pods Due to Resource Constraints",
+          "similarity": 0.6698,
+          "distance": 0.3302
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-066",
+          "title": "Kubernetes Node Memory Pressure Evicting Critical Pods",
+          "similarity": 0.6507,
+          "distance": 0.3493
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-012",
+          "title": "Checkout Service Pods Repeatedly OOMKilled After Deploy",
+          "similarity": 0.6474,
+          "distance": 0.3526
+        }
+      ],
+      "retrieval_time_ms": 34.51
+    },
+    "experiment_01": {
+      "query": "Affected components: Kubernetes\nCategory: Kubernetes\nService: analytics-job-7f8d9c\nDiagnostic evidence: 2024-02-15T03:31:00Z WARN node-exporter: disk read throughput=450MB/s on k8s-worker-05 (NVMe baseline: 50MB/s) | 2024-02-15T03:31:00Z WARN: Multiple pods on k8s-worker-05 reporting high latency | Host iostat: Device: nvme0n1 util=99%. await=340ms (normal <1ms). r/s=1200. wrqm/s=0. 3 analytics pods co-located on k8s-worker-05 each reading large datasets simultaneously. No I/O quotas configured.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-127",
+          "title": "Pods Stuck in Pending Due to Insufficient Resources",
+          "similarity": 0.7027,
+          "distance": 0.2973
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-066",
+          "title": "Kubernetes Node Memory Pressure Evicting Critical Pods",
+          "similarity": 0.7012,
+          "distance": 0.2988
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-314",
+          "title": "Kubernetes CPU Throttling Reduced Checkout Service Throughput",
+          "similarity": 0.6962,
+          "distance": 0.3038
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-012",
+          "title": "Checkout Service Pods Repeatedly OOMKilled After Deploy",
+          "similarity": 0.6896,
+          "distance": 0.3104
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-331",
+          "title": "Kubernetes Scheduler Failed to Place Pods Due to Resource Constraints",
+          "similarity": 0.6769,
+          "distance": 0.3231
+        }
+      ],
+      "retrieval_time_ms": 26.97
+    }
+  },
+  {
+    "case_id": "EV-033",
+    "baseline": {
+      "query": "Incident report (terse): Production down. Users can't log in. Started around 2 PM. Something with auth. Errors in Slack: 'invalid_grant'. Dev says they pushed something yesterday but not sure if related. No logs provided. No metrics attached. On-call engineer unavailable. Ticket opened 47 minutes after reported start.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-017",
+          "title": "GitHub Actions Workflow Failures Due to Self-Hosted Runner Network Partition",
+          "similarity": 0.4915,
+          "distance": 0.5085
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-019",
+          "title": "Production Deploy Failed After GitHub Actions Deploy Token Expired",
+          "similarity": 0.4785,
+          "distance": 0.5215
+        },
+        {
+          "rank": 3,
+          "incident_id": "CUR-005",
+          "title": "IAM AccessDenied for EKS Service Account (IRSA)",
+          "similarity": 0.4617,
+          "distance": 0.5383
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-236",
+          "title": "Gateway Authentication Plugin Failure",
+          "similarity": 0.4586,
+          "distance": 0.5414
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-065",
+          "title": "Nightly Backup Job Silently Failing for Weeks Due to Cron Schedule Drift",
+          "similarity": 0.454,
+          "distance": 0.546
+        }
+      ],
+      "retrieval_time_ms": 19.59
+    },
+    "experiment_01": {
+      "query": "Environment: Production",
+      "retrieved_count": 3,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-378",
+          "title": "Infrastructure as Code Deployment Drift Caused Production Configuration Inconsistency",
+          "similarity": 0.37,
+          "distance": 0.63
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-210",
+          "title": "Configuration Drift After Deployment",
+          "similarity": 0.3667,
+          "distance": 0.6333
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-197",
+          "title": "Conflicting DNS Records",
+          "similarity": 0.3097,
+          "distance": 0.6903
+        }
+      ],
+      "retrieval_time_ms": 10.7
+    }
+  },
+  {
+    "case_id": "EV-034",
+    "baseline": {
+      "query": "Signals: Timeout. Category: Networking. Service: timeout\nERROR api-service: timeout calling recommendation-engine after 10000ms (repeated x2)\nWARN recommendation-engine: Processing time increased from 200ms to 9800ms\nINFO recommendation-engine: model inference request to ml-model-server: 9600ms\nWARN ml-model-server: GPU utilization: 100%. Queue depth: 47 pending inference requests\nINFO ml-model-server: Processing 1 request at a time (batch_size=1)\nEvent: Marketing campaign launched at 11:00 bringing 8x normal traffic. ml-model-server GPU: single A10 GPU. Inference throughput: 2 req/s. Incoming rate: 16 req/s.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-270",
+          "title": "CPU Saturation from Traffic Surge",
+          "similarity": 0.5809,
+          "distance": 0.4191
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-321",
+          "title": "TensorFlow Inference Workload Saturated CPU After Model Rollout",
+          "similarity": 0.5665,
+          "distance": 0.4335
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-123",
+          "title": "CPU Overload from DDoS-like Traffic Pattern",
+          "similarity": 0.5375,
+          "distance": 0.4625
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-277",
+          "title": "Memory Exhaustion from Unbounded Request Queue",
+          "similarity": 0.5344,
+          "distance": 0.4656
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-249",
+          "title": "Network Latency Spike",
+          "similarity": 0.5254,
+          "distance": 0.4746
+        }
+      ],
+      "retrieval_time_ms": 28.9
+    },
+    "experiment_01": {
+      "query": "Error signals: Timeout\nCategory: Networking\nService: timeout\nDiagnostic evidence: 2024-02-16T11:00:00Z ERROR api-service: timeout calling recommendation-engine after 10000ms | 2024-02-16T11:00:01Z ERROR api-service: timeout calling recommendation-engine after 10000ms | 2024-02-16T11:03:00Z WARN recommendation-engine: Processing time increased from 200ms to 9800ms | 2024-02-16T11:03:01Z INFO recommendation-engine: model inference request to ml-model-server: 9600ms",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "CUR-008",
+          "title": "Service Timeout Cascade Due to Slow Downstream Dependency",
+          "similarity": 0.5946,
+          "distance": 0.4054
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-235",
+          "title": "Gateway Request Timeout Misconfiguration",
+          "similarity": 0.587,
+          "distance": 0.413
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-350",
+          "title": "Upstream Service Timeout Triggered Widespread HTTP 504 Gateway Errors",
+          "similarity": 0.5788,
+          "distance": 0.4212
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-270",
+          "title": "CPU Saturation from Traffic Surge",
+          "similarity": 0.5745,
+          "distance": 0.4255
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-159",
+          "title": "API Gateway Timeout Settings Causing Premature Request Termination",
+          "similarity": 0.5667,
+          "distance": 0.4333
+        }
+      ],
+      "retrieval_time_ms": 26.41
+    }
+  },
+  {
+    "case_id": "EV-035",
+    "baseline": {
+      "query": "Category: Networking. Service: DPDK\nERROR node-01: Failed to allocate huge pages: Cannot allocate memory\nERROR dpdk-app: DPDK init failed: rte_eal_init() error: Cannot allocate memory for HugePage\nCRIT network-function: Packet processing application failed to start\nWARN ops: NFV workload unavailable on node-01\nHost state: /proc/meminfo: HugePages_Total=0 HugePages_Free=0. Configured: vm.nr_hugepages=1024 in /etc/sysctl.conf. Kernel sysctl: vm.nr_hugepages=0. Node was rebooted at 09:10 for kernel upgrade. sysctl.conf settings were applied but kernel hugepages were not pre-allocated at boot: /etc/rc.local was not configured to run sysctl -p at boot.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-306",
+          "title": "Node.js Memory Leak Caused API Gateway Instability",
+          "similarity": 0.5106,
+          "distance": 0.4894
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-280",
+          "title": "Insufficient Memory Allocation After Traffic Growth",
+          "similarity": 0.5086,
+          "distance": 0.4914
+        },
+        {
+          "rank": 3,
+          "incident_id": "CUR-002",
+          "title": "Payment Service OOMKilled Under Peak Traffic",
+          "similarity": 0.5074,
+          "distance": 0.4926
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-285",
+          "title": "Container OOMKilled",
+          "similarity": 0.4831,
+          "distance": 0.5169
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-303",
+          "title": "Linux Out Of Memory Killer Terminated Recommendation Engine",
+          "similarity": 0.4807,
+          "distance": 0.5193
+        }
+      ],
+      "retrieval_time_ms": 33.93
+    },
+    "experiment_01": {
+      "query": "Category: Networking\nService: DPDK",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-249",
+          "title": "Network Latency Spike",
+          "similarity": 0.3582,
+          "distance": 0.6418
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-253",
+          "title": "Network Interface Failure",
+          "similarity": 0.3568,
+          "distance": 0.6432
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-389",
+          "title": "Split-Horizon DNS Misconfiguration Routed Internal Services to Public Endpoints",
+          "similarity": 0.3564,
+          "distance": 0.6436
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-144",
+          "title": "Intermittent Packet Loss on Data Center Uplink",
+          "similarity": 0.34,
+          "distance": 0.66
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-138",
+          "title": "Firewall Rule Change Blocking Outbound Traffic",
+          "similarity": 0.3231,
+          "distance": 0.6769
+        }
+      ],
+      "retrieval_time_ms": 11.7
+    }
+  },
+  {
+    "case_id": "EV-036",
+    "baseline": {
+      "query": "Signals: Timeout. Components: MySQL. Category: Database. Service: JDBC\nERROR app: JDBC Connection: The last packet sent successfully to the server was 10021 milliseconds ago. Consider using a shorter maxAllowedPacket or increasing the wait_timeout.\nERROR app: com.mysql.jdbc.exceptions.jdbc4.CommunicationsException: Communications link failure\nERROR app: Unable to acquire JDBC Connection after 30 seconds\nMySQL: show global variables like 'wait_timeout'; = 28800 (8 hours). Application connection pool: max_lifetime=3600000 (1 hour). Connection pool size: 50. Application was idle for 2 hours during maintenance window. After maintenance: all connections in pool were idle >8 hours (exceeding MySQL wait_timeout). First request after maintenance exhausted all stale connections before new ones could be established.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "CUR-003",
+          "title": "PostgreSQL Connection Exhaustion: Too Many Connections",
+          "similarity": 0.5546,
+          "distance": 0.4454
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-094",
+          "title": "PostgreSQL Connection Pool Exhaustion During Flash Sale",
+          "similarity": 0.5533,
+          "distance": 0.4467
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-296",
+          "title": "Database Connection Pool Exhaustion",
+          "similarity": 0.5434,
+          "distance": 0.4566
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-102",
+          "title": "Connection Pool Misconfiguration After Deployment",
+          "similarity": 0.5067,
+          "distance": 0.4933
+        },
+        {
+          "rank": 5,
+          "incident_id": "CUR-008",
+          "title": "Service Timeout Cascade Due to Slow Downstream Dependency",
+          "similarity": 0.4982,
+          "distance": 0.5018
+        }
+      ],
+      "retrieval_time_ms": 33.12
+    },
+    "experiment_01": {
+      "query": "Error signals: Timeout\nAffected components: MySQL\nCategory: Database\nService: JDBC",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-241",
+          "title": "Authentication Database Connection Failure",
+          "similarity": 0.5459,
+          "distance": 0.4541
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-289",
+          "title": "Database Failover Promotion Failure",
+          "similarity": 0.527,
+          "distance": 0.473
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-296",
+          "title": "Database Connection Pool Exhaustion",
+          "similarity": 0.5261,
+          "distance": 0.4739
+        },
+        {
+          "rank": 4,
+          "incident_id": "CUR-008",
+          "title": "Service Timeout Cascade Due to Slow Downstream Dependency",
+          "similarity": 0.5092,
+          "distance": 0.4908
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-213",
+          "title": "Deployment Database Migration Failure",
+          "similarity": 0.4979,
+          "distance": 0.5021
+        }
+      ],
+      "retrieval_time_ms": 12.48
+    }
+  },
+  {
+    "case_id": "EV-037",
+    "baseline": {
+      "query": "Category: Cache. Service: enabling\nINFO deploy: Deploying config change to feature-flags service: enabling dark_mode_v2 for 100% of users\nWARN app: JavaScript bundle load time increased from 1.2s to 8.4s\nERROR cdn: Cache MISS rate increased from 2% to 97% for /static/js/main.*.js\nWARN origin-server: Request rate increased from 50/min to 4800/min for /static/js/\nWARN origin-server: CPU usage 94%\nAnalysis: dark_mode_v2 feature flag change triggered a new JavaScript bundle hash (content hash changed because bundle includes feature flag state at build time). All CDN cache keys for JS bundles were invalidated simultaneously. 100% of users received cache misses and hit the origin server.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-366",
+          "title": "Cache Stampede Overloaded Backend Database During Traffic Surge",
+          "similarity": 0.5333,
+          "distance": 0.4667
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-041",
+          "title": "CloudFront Cache Invalidation Storm Overwhelms Origin Servers",
+          "similarity": 0.5073,
+          "distance": 0.4927
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-079",
+          "title": "CloudFront Cache Invalidation Storm Overloading Origin",
+          "similarity": 0.4994,
+          "distance": 0.5006
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-371",
+          "title": "Cache Serialization Format Change Broke Cross-Service Compatibility",
+          "similarity": 0.4905,
+          "distance": 0.5095
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-368",
+          "title": "Redis Memory Pressure Triggered Large-Scale Cache Eviction Storm",
+          "similarity": 0.4753,
+          "distance": 0.5247
+        }
+      ],
+      "retrieval_time_ms": 34.16
+    },
+    "experiment_01": {
+      "query": "Category: Cache\nService: enabling\nDiagnostic evidence: 2024-02-19T12:01:00Z WARN origin-server: CPU usage 94%",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-110",
+          "title": "Buffer Cache Growth Slowing Application Server",
+          "similarity": 0.5616,
+          "distance": 0.4384
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-275",
+          "title": "CPU Saturation from Expensive Report Generation",
+          "similarity": 0.5484,
+          "distance": 0.4516
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-283",
+          "title": "Memory Pressure on Cache Node",
+          "similarity": 0.5431,
+          "distance": 0.4569
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-366",
+          "title": "Cache Stampede Overloaded Backend Database During Traffic Surge",
+          "similarity": 0.5307,
+          "distance": 0.4693
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-315",
+          "title": "Java Thread Spin Lock Consumed Application CPU Resources",
+          "similarity": 0.5254,
+          "distance": 0.4746
+        }
+      ],
+      "retrieval_time_ms": 13.13
+    }
+  },
+  {
+    "case_id": "EV-038",
+    "baseline": {
+      "query": "Signals: Disk Full, Fatal/Panic. Components: PostgreSQL. Category: Database. Service: Starting\nINFO app: Starting batch import job for 2.4M user records\nWARN postgres: autovacuum: table public.users is 42% bloated\nERROR postgres: could not write to file pg_wal/00000001000000040000006F: No space left on device\nERROR postgres: PANIC: could not write to file\nCRIT postgres: database system is shut down\nERROR all-services: database connection failed\nHost storage: /var/lib/postgresql disk: 100%. df breakdown: pg_wal: 48GB (normal: 2GB). Replication slot pg_slot_analytics was created 14 days ago and has not been consumed. WAL retention held for the slot: 46GB.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-098",
+          "title": "Disk Full on Primary Database Node",
+          "similarity": 0.7959,
+          "distance": 0.2041
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-295",
+          "title": "Database Disk Space Exhaustion",
+          "similarity": 0.6398,
+          "distance": 0.3602
+        },
+        {
+          "rank": 3,
+          "incident_id": "CUR-003",
+          "title": "PostgreSQL Connection Exhaustion: Too Many Connections",
+          "similarity": 0.6081,
+          "distance": 0.3919
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-229",
+          "title": "Storage Volume Capacity Exhaustion",
+          "similarity": 0.5975,
+          "distance": 0.4025
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-360",
+          "title": "Storage Volume Capacity Exhaustion Prevented Critical Write Operations",
+          "similarity": 0.5818,
+          "distance": 0.4182
+        }
+      ],
+      "retrieval_time_ms": 31.14
+    },
+    "experiment_01": {
+      "query": "Error signals: Disk Full, Fatal/Panic\nAffected components: PostgreSQL\nCategory: Database\nService: Starting\nDiagnostic evidence: 2024-02-20T08:35:00Z ERROR postgres: could not write to file pg_wal/00000001000000040000006F: No space left on device | Host storage: /var/lib/postgresql disk: 100%. df breakdown: pg_wal: 48GB (normal: 2GB). Replication slot pg_slot_analytics was created 14 days ago and has not been consumed. WAL retention held for the slot: 46GB.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-098",
+          "title": "Disk Full on Primary Database Node",
+          "similarity": 0.8069,
+          "distance": 0.1931
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-295",
+          "title": "Database Disk Space Exhaustion",
+          "similarity": 0.6393,
+          "distance": 0.3607
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-229",
+          "title": "Storage Volume Capacity Exhaustion",
+          "similarity": 0.5947,
+          "distance": 0.4053
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-037",
+          "title": "Stale Read Data Served to Users Due to PostgreSQL Streaming Replication Lag",
+          "similarity": 0.5736,
+          "distance": 0.4264
+        },
+        {
+          "rank": 5,
+          "incident_id": "CUR-003",
+          "title": "PostgreSQL Connection Exhaustion: Too Many Connections",
+          "similarity": 0.5504,
+          "distance": 0.4496
+        }
+      ],
+      "retrieval_time_ms": 24.07
+    }
+  },
+  {
+    "case_id": "EV-039",
+    "baseline": {
+      "query": "Signals: Timeout. Components: AWS, Terraform. Category: Database\nINFO terraform: Starting terraform apply for infrastructure changes\nINFO terraform: aws_security_group_rule.allow_app_to_db: Destroying...\nINFO terraform: aws_security_group_rule.allow_app_to_db_new: Creating...\nERROR app-server-01: Connection to RDS timed out: host=prod-db.xxx.us-east-1.rds.amazonaws.com port=5432\nERROR app-server-02: Connection to RDS timed out\nINFO terraform: aws_security_group_rule.allow_app_to_db_new: Creation complete\nINFO app-server-01: Connection to RDS restored\nImpact: 3-second database connectivity gap during security group rule replacement. 47 in-flight requests failed during this window. Terraform replaced the rule (destroy then create) instead of updating in-place due to force_new_resource constraint on port change.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-071",
+          "title": "Terraform Apply Failing After Provider Version Drift",
+          "similarity": 0.6454,
+          "distance": 0.3546
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-022",
+          "title": "Terraform Apply Deadlocked Due to Orphaned State Lock",
+          "similarity": 0.6353,
+          "distance": 0.3647
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-029",
+          "title": "Extended Application Downtime During Unplanned RDS Multi-AZ Failover",
+          "similarity": 0.59,
+          "distance": 0.41
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-378",
+          "title": "Infrastructure as Code Deployment Drift Caused Production Configuration Inconsistency",
+          "similarity": 0.5861,
+          "distance": 0.4139
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-004",
+          "title": "Terraform Apply Fails - State Lock Acquisition",
+          "similarity": 0.5853,
+          "distance": 0.4147
+        }
+      ],
+      "retrieval_time_ms": 34.44
+    },
+    "experiment_01": {
+      "query": "Error signals: Timeout\nAffected components: AWS, Terraform\nCategory: Database\nEnvironment: Production\nDiagnostic evidence: 2024-02-21T10:02:03Z ERROR app-server-01: Connection to RDS timed out: host=prod-db.xxx.us-east-1.rds.amazonaws.com port=5432 | 2024-02-21T10:02:03Z ERROR app-server-02: Connection to RDS timed out",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "CUR-009",
+          "title": "Database Connection Failures After Failed Failover and DNS Caching",
+          "similarity": 0.627,
+          "distance": 0.373
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-029",
+          "title": "Extended Application Downtime During Unplanned RDS Multi-AZ Failover",
+          "similarity": 0.6187,
+          "distance": 0.3813
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-022",
+          "title": "Terraform Apply Deadlocked Due to Orphaned State Lock",
+          "similarity": 0.5947,
+          "distance": 0.4053
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-071",
+          "title": "Terraform Apply Failing After Provider Version Drift",
+          "similarity": 0.5792,
+          "distance": 0.4208
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-036",
+          "title": "RDS Failover Causes Prolonged Replication Lag and Stale Reads",
+          "similarity": 0.578,
+          "distance": 0.422
+        }
+      ],
+      "retrieval_time_ms": 23.3
+    }
+  },
+  {
+    "case_id": "EV-040",
+    "baseline": {
+      "query": "Signals: Timeout, Stack Trace. Components: Ingress / NGINX. Category: Memory. Service: Unexpected\nERROR app: Unexpected error processing request\njava.lang.OutOfMemoryError: GC overhead limit exceeded\n    at java.util.Arrays.copyOf(Arrays.java:3263)\n    at com.example.ReportGenerator.generateLargeReport(ReportGenerator.java:156)\nINFO jvm: Full GC (Ergonomics) pause 12340ms\nINFO jvm: Full GC (Ergonomics) pause 11890ms\nWARN app: request queue depth: 847 (normal: 12)\nERROR nginx: upstream timed out for 312 requests\nContext: Report generation endpoint /api/reports/export?format=xlsx&rows=unlimited was called with rows=unlimited query param. No server-side result set size limit implemented. Single request attempted to load 8.4M rows into JVM heap for XLSX generation. JVM heap: -Xmx2g.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-113",
+          "title": "Memory Spike from Unbounded Query Result Set",
+          "similarity": 0.6324,
+          "distance": 0.3676
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-309",
+          "title": "NGINX Worker Memory Fragmentation Reduced Reverse Proxy Capacity",
+          "similarity": 0.6186,
+          "distance": 0.3814
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-058",
+          "title": "Intermittent 502 Errors From NGINX Upstream Timeout Misconfiguration",
+          "similarity": 0.597,
+          "distance": 0.403
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-302",
+          "title": "Java Heap Exhaustion Triggered Frequent Full Garbage Collection",
+          "similarity": 0.5814,
+          "distance": 0.4186
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-385",
+          "title": "Backend Connection Pool Exhaustion Prevented New Client Requests",
+          "similarity": 0.5806,
+          "distance": 0.4194
+        }
+      ],
+      "retrieval_time_ms": 49.99
+    },
+    "experiment_01": {
+      "query": "Error signals: Timeout, Stack Trace\nAffected components: Ingress / NGINX\nCategory: Memory\nService: Unexpected\nDiagnostic evidence: java.lang.OutOfMemoryError: GC overhead limit exceeded | 2024-02-22T15:30:01Z INFO jvm: Full GC (Ergonomics) pause 12340ms | 2024-02-22T15:30:13Z INFO jvm: Full GC (Ergonomics) pause 11890ms | 2024-02-22T15:30:25Z ERROR nginx: upstream timed out for 312 requests | Context: Report generation endpoint /api/reports/export?format=xlsx&rows=unlimited was called with rows=unlimited query param. No server-side result set size limit implemented. Single request attempted to load 8.4M rows into JVM heap for XLSX generation. JVM heap: -Xmx2g.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-113",
+          "title": "Memory Spike from Unbounded Query Result Set",
+          "similarity": 0.6342,
+          "distance": 0.3658
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-058",
+          "title": "Intermittent 502 Errors From NGINX Upstream Timeout Misconfiguration",
+          "similarity": 0.6254,
+          "distance": 0.3746
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-309",
+          "title": "NGINX Worker Memory Fragmentation Reduced Reverse Proxy Capacity",
+          "similarity": 0.6224,
+          "distance": 0.3776
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-306",
+          "title": "Node.js Memory Leak Caused API Gateway Instability",
+          "similarity": 0.585,
+          "distance": 0.415
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-385",
+          "title": "Backend Connection Pool Exhaustion Prevented New Client Requests",
+          "similarity": 0.582,
+          "distance": 0.418
+        }
+      ],
+      "retrieval_time_ms": 41.55
+    }
+  },
+  {
+    "case_id": "EV-041",
+    "baseline": {
+      "query": "Signals: Timeout, Bad Gateway / Unavailable, Replication Lag. Components: MySQL. Category: Database. Service: GET\nINFO cron: healthcheck-monitor started\nCRIT alert: checkout-service /health returning 500\nINFO checkout-service: GET /health 500 Internal Server Error\nERROR checkout-service: Health check failed: upstream inventory-service /health returned 503\nINFO inventory-service: GET /health 503 Service Unavailable\nERROR inventory-service: Health check failed: upstream warehouse-db ping failed: connection timeout\nINFO warehouse-db: mysqld is running. Connections: 0/200 used. Replication lag: 0ms. No errors in error log.\nNote: warehouse-db is fully healthy. The warehouse-db health check endpoint in inventory-service was testing a deprecated MySQL 5.7 ping method not compatible with the upgraded MySQL 8.0 (upgraded yesterday). The ping always returns connection timeout against MySQL 8.0 despite successful query execution.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-298",
+          "title": "MySQL Replica Lag Causing Stale Inventory Information",
+          "similarity": 0.6382,
+          "distance": 0.3618
+        },
+        {
+          "rank": 2,
+          "incident_id": "CUR-008",
+          "title": "Service Timeout Cascade Due to Slow Downstream Dependency",
+          "similarity": 0.6105,
+          "distance": 0.3895
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-350",
+          "title": "Upstream Service Timeout Triggered Widespread HTTP 504 Gateway Errors",
+          "similarity": 0.5895,
+          "distance": 0.4105
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-031",
+          "title": "ECS Service Stuck in Deployment Rollback Loop After Health Check Change",
+          "similarity": 0.5806,
+          "distance": 0.4194
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-206",
+          "title": "Load Balancer Health Checks Failing",
+          "similarity": 0.5583,
+          "distance": 0.4417
+        }
+      ],
+      "retrieval_time_ms": 46.88
+    },
+    "experiment_01": {
+      "query": "Error signals: Timeout, Bad Gateway / Unavailable, Replication Lag\nAffected components: MySQL\nCategory: Database\nService: GET\nDiagnostic evidence: 2024-02-23T07:00:07Z ERROR inventory-service: Health check failed: upstream warehouse-db ping failed: connection timeout | 2024-02-23T07:00:08Z INFO warehouse-db: mysqld is running. Connections: 0/200 used. Replication lag: 0ms. No errors in error log. | Note: warehouse-db is fully healthy. The warehouse-db health check endpoint in inventory-service was testing a deprecated MySQL 5.7 ping method not compatible with the upgraded MySQL 8.0 (upgraded yesterday). The ping always returns connection timeout against MySQL 8.0 despite successful query execution.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-298",
+          "title": "MySQL Replica Lag Causing Stale Inventory Information",
+          "similarity": 0.6883,
+          "distance": 0.3117
+        },
+        {
+          "rank": 2,
+          "incident_id": "CUR-008",
+          "title": "Service Timeout Cascade Due to Slow Downstream Dependency",
+          "similarity": 0.6228,
+          "distance": 0.3772
+        },
+        {
+          "rank": 3,
+          "incident_id": "CUR-009",
+          "title": "Database Connection Failures After Failed Failover and DNS Caching",
+          "similarity": 0.5947,
+          "distance": 0.4053
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-350",
+          "title": "Upstream Service Timeout Triggered Widespread HTTP 504 Gateway Errors",
+          "similarity": 0.5876,
+          "distance": 0.4124
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-096",
+          "title": "Replica Lag Causing Stale Reads",
+          "similarity": 0.5666,
+          "distance": 0.4334
+        }
+      ],
+      "retrieval_time_ms": 34.16
+    }
+  },
+  {
+    "case_id": "EV-042",
+    "baseline": {
+      "query": "Signals: Fatal/Panic. Components: PostgreSQL. Category: Database. Service: cannot\nCRIT PagerDuty: Multiple unrelated services degraded simultaneously\nERROR payment-service: cannot reach postgres-primary\nERROR user-service: cannot reach postgres-primary\nERROR auth-service: cannot reach postgres-primary\nERROR postgres-primary: FATAL: could not open file pg_hba.conf: No such file or directory\nERROR postgres-primary: database system identifier differs between pg_control and pg_resetwal\nEvent: At 08:59, an automated disaster recovery test script accidentally targeted the production postgres-primary instead of the postgres-dr-test host. The script ran pg_resetwal on the production data directory, corrupting the control file and causing PostgreSQL to refuse to start.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-100",
+          "title": "Failover Did Not Trigger After Primary Crash",
+          "similarity": 0.6047,
+          "distance": 0.3953
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-322",
+          "title": "CrashLoopBackOff Triggered by Invalid Environment Variable Configuration",
+          "similarity": 0.5523,
+          "distance": 0.4477
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-098",
+          "title": "Disk Full on Primary Database Node",
+          "similarity": 0.5474,
+          "distance": 0.4526
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-065",
+          "title": "Nightly Backup Job Silently Failing for Weeks Due to Cron Schedule Drift",
+          "similarity": 0.5046,
+          "distance": 0.4954
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-169",
+          "title": "Snapshot Restore Failure During Disaster Recovery Test",
+          "similarity": 0.4994,
+          "distance": 0.5006
+        }
+      ],
+      "retrieval_time_ms": 58.44
+    },
+    "experiment_01": {
+      "query": "Error signals: Fatal/Panic\nAffected components: PostgreSQL\nCategory: Database\nService: cannot\nEnvironment: Production",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-322",
+          "title": "CrashLoopBackOff Triggered by Invalid Environment Variable Configuration",
+          "similarity": 0.6289,
+          "distance": 0.3711
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-102",
+          "title": "Connection Pool Misconfiguration After Deployment",
+          "similarity": 0.6106,
+          "distance": 0.3894
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-100",
+          "title": "Failover Did Not Trigger After Primary Crash",
+          "similarity": 0.6028,
+          "distance": 0.3972
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-296",
+          "title": "Database Connection Pool Exhaustion",
+          "similarity": 0.5935,
+          "distance": 0.4065
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-213",
+          "title": "Deployment Database Migration Failure",
+          "similarity": 0.5505,
+          "distance": 0.4495
+        }
+      ],
+      "retrieval_time_ms": 15.2
+    }
+  },
+  {
+    "case_id": "EV-043",
+    "baseline": {
+      "query": "Category: Authentication. Service: JWT\nWARN app: Increased error rate on /api/users/profile (8%)\nERROR app: Failed to decode JWT: invalid signature (repeated x2)\nINFO auth-service: JWT signing key rotated to key_id=k-2024-02-25\nWARN app: Received JWT with key_id=k-2024-02-24, cannot find public key\nTimeline: 16:00:00 - new JWT signing key deployed. 16:00:00 - old key public key removed from JWKS endpoint. 16:00:30 - auth-service starts issuing tokens with new key. Existing sessions had tokens issued with old key still valid for 24h (configured TTL). 8% of active users had tokens issued in the last hour and are affected. 92% of users will be affected as their tokens expire and they re-login over next 24h if not fixed.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-146",
+          "title": "JWT Signing Key Rotation Broke Token Validation",
+          "similarity": 0.7946,
+          "distance": 0.2054
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-244",
+          "title": "JWT Signing Key Mismatch",
+          "similarity": 0.7403,
+          "distance": 0.2597
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-341",
+          "title": "Expired OAuth Signing Certificate Caused Widespread Token Validation Failures",
+          "similarity": 0.6642,
+          "distance": 0.3358
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-351",
+          "title": "Invalid JWT Validation Policy Rejected Legitimate API Requests",
+          "similarity": 0.6602,
+          "distance": 0.3398
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-149",
+          "title": "Session Token Expiry Misconfigured After Deployment",
+          "similarity": 0.5789,
+          "distance": 0.4211
+        }
+      ],
+      "retrieval_time_ms": 37.93
+    },
+    "experiment_01": {
+      "query": "Category: Authentication\nService: JWT\nDiagnostic evidence: 2024-02-25T16:00:00Z WARN app: Increased error rate on /api/users/profile (8%)",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-351",
+          "title": "Invalid JWT Validation Policy Rejected Legitimate API Requests",
+          "similarity": 0.6731,
+          "distance": 0.3269
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-244",
+          "title": "JWT Signing Key Mismatch",
+          "similarity": 0.6161,
+          "distance": 0.3839
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-341",
+          "title": "Expired OAuth Signing Certificate Caused Widespread Token Validation Failures",
+          "similarity": 0.586,
+          "distance": 0.414
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-146",
+          "title": "JWT Signing Key Rotation Broke Token Validation",
+          "similarity": 0.5605,
+          "distance": 0.4395
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-245",
+          "title": "Credential Validation Failure",
+          "similarity": 0.5227,
+          "distance": 0.4773
+        }
+      ],
+      "retrieval_time_ms": 17.5
+    }
+  },
+  {
+    "case_id": "EV-044",
+    "baseline": {
+      "query": "Components: Kubernetes, CI/CD. Category: Deployment. Service: api-service-new\nERROR k8s-webhook: admission webhook denied the request: resource-policy-webhook: pod spec violates policy: container resource limits not set for container api-server\nERROR deployment-controller: Failed to create pod for deployment/api-service-new: admission webhook denied\nWARN ops: New deployment api-service-new is not progressing\nERROR ci-cd-pipeline: Deployment to production failed: pod creation rejected by admission webhook\nContext: OPA Gatekeeper policy added 2024-02-26T10:00:00Z requiring all containers to have resource limits. New deployment api-service-new manifest does not include resource limits. All existing pods continue to run normally. Only new pod creation for this deployment is blocked.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-135",
+          "title": "Webhook Timeout Blocking All Pod Creation",
+          "similarity": 0.8137,
+          "distance": 0.1863
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.6917,
+          "distance": 0.3083
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-377",
+          "title": "CI/CD Pipeline Artifact Version Mismatch Deployed Incompatible Application Build",
+          "similarity": 0.6849,
+          "distance": 0.3151
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-132",
+          "title": "Namespace Resource Quota Blocking Deployments",
+          "similarity": 0.6846,
+          "distance": 0.3154
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-013",
+          "title": "Docker Image Pull Failures Across Fleet Due to Expired Private Registry Credentials",
+          "similarity": 0.6641,
+          "distance": 0.3359
+        }
+      ],
+      "retrieval_time_ms": 31.12
+    },
+    "experiment_01": {
+      "query": "Affected components: Kubernetes, CI/CD\nCategory: Deployment\nService: api-service-new\nEnvironment: CI/CD",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-377",
+          "title": "CI/CD Pipeline Artifact Version Mismatch Deployed Incompatible Application Build",
+          "similarity": 0.7626,
+          "distance": 0.2374
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.6726,
+          "distance": 0.3274
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.6718,
+          "distance": 0.3282
+        },
+        {
+          "rank": 4,
+          "incident_id": "CUR-007",
+          "title": "Failed Production Deployment: ImagePullBackOff from Expired Registry Credentials",
+          "similarity": 0.6457,
+          "distance": 0.3543
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-263",
+          "title": "Kubernetes Service Selector Misconfiguration",
+          "similarity": 0.6444,
+          "distance": 0.3556
+        }
+      ],
+      "retrieval_time_ms": 15.15
+    }
+  },
+  {
+    "case_id": "EV-045",
+    "baseline": {
+      "query": "Components: AWS, Load Balancer. Category: Load Balancer. Service: Error\nWARN cloudwatch: ECS task count for api-service dropped from 10 to 7\nWARN cloudwatch: ECS task count for api-service dropped from 7 to 4\nWARN cloudwatch: ECS task count for api-service dropped from 4 to 1\nERROR api-service: Error rate 67%\nERROR ecs: Task failed health check repeatedly: api-service. Exit code: 0. Container exited cleanly.\nINFO ecs: Attempting to replace failed tasks\nERROR ecs: Replacement tasks also failing health check\nALB health check: Path: /health. Response: HTTP 200 with body: {status: degraded, db: disconnected}. ECS considers HTTP 200 = healthy. ALB considers HTTP 200 = healthy. But service is not actually serving requests correctly. DB connection string in Secrets Manager was updated at 13:55 to point to new RDS instance but ECS tasks were not restarted to pick up the new secret value.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-031",
+          "title": "ECS Service Stuck in Deployment Rollback Loop After Health Check Change",
+          "similarity": 0.7427,
+          "distance": 0.2573
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-026",
+          "title": "ECS Task Placement Failures Due to Insufficient CPU Reservation on Cluster",
+          "similarity": 0.6469,
+          "distance": 0.3531
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-027",
+          "title": "EC2 Instances Unreachable After Security Group Automation Error",
+          "similarity": 0.6242,
+          "distance": 0.3758
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-075",
+          "title": "ECS Task OOMKilled Due to Memory Reservation Mismatch",
+          "similarity": 0.5941,
+          "distance": 0.4059
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-381",
+          "title": "Load Balancer Health Check Misconfiguration Removed Healthy Backend Servers",
+          "similarity": 0.5876,
+          "distance": 0.4124
+        }
+      ],
+      "retrieval_time_ms": 35.35
+    },
+    "experiment_01": {
+      "query": "Affected components: AWS, Load Balancer\nCategory: Load Balancer\nService: Error\nDiagnostic evidence: 2024-02-27T14:01:00Z ERROR api-service: Error rate 67%",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-381",
+          "title": "Load Balancer Health Check Misconfiguration Removed Healthy Backend Servers",
+          "similarity": 0.6366,
+          "distance": 0.3634
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-206",
+          "title": "Load Balancer Health Checks Failing",
+          "similarity": 0.6305,
+          "distance": 0.3695
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-031",
+          "title": "ECS Service Stuck in Deployment Rollback Loop After Health Check Change",
+          "similarity": 0.6187,
+          "distance": 0.3813
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-202",
+          "title": "Invalid Load Balancer Routing Rule",
+          "similarity": 0.6175,
+          "distance": 0.3825
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-027",
+          "title": "EC2 Instances Unreachable After Security Group Automation Error",
+          "similarity": 0.6159,
+          "distance": 0.3841
+        }
+      ],
+      "retrieval_time_ms": 15.85
+    }
+  },
+  {
+    "case_id": "EV-046",
+    "baseline": {
+      "query": "Components: Kubernetes, Redis. Category: CPU\nNoisy incident alert dump:\nWARN: 523 alerts firing across 47 services\nCRIT: api-gateway latency HIGH (p99=340ms, threshold=300ms)\nWARN: 14 Kubernetes pods restarted in last hour (normal=2)\nCRIT: Redis CPU 78% (threshold=70%)\nWARN: CDN cache hit rate 91% (threshold=95%)\nWARN: payment-service p50 latency 180ms (threshold=150ms)\nINFO: Nightly batch job started\nWARN: 3 nodes CPU >60%\nWARN: Log ingestion rate below expected\nActual user impact reported: None. No errors in APM. No customer complaints. All synthetic monitors passing. SLO burn rate: 0.2 (well within budget).",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-314",
+          "title": "Kubernetes CPU Throttling Reduced Checkout Service Throughput",
+          "similarity": 0.6909,
+          "distance": 0.3091
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-012",
+          "title": "Checkout Service Pods Repeatedly OOMKilled After Deploy",
+          "similarity": 0.6818,
+          "distance": 0.3182
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-312",
+          "title": "Infinite Retry Loop Caused CPU Saturation in Order Processing Service",
+          "similarity": 0.671,
+          "distance": 0.329
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-066",
+          "title": "Kubernetes Node Memory Pressure Evicting Critical Pods",
+          "similarity": 0.6657,
+          "distance": 0.3343
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.6607,
+          "distance": 0.3393
+        }
+      ],
+      "retrieval_time_ms": 33.04
+    },
+    "experiment_01": {
+      "query": "Affected components: Kubernetes, Redis\nCategory: CPU\nDiagnostic evidence: 2024-02-28T02:00:00Z CRIT: api-gateway latency HIGH (p99=340ms, threshold=300ms) | 2024-02-28T02:00:00Z WARN: payment-service p50 latency 180ms (threshold=150ms)",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-314",
+          "title": "Kubernetes CPU Throttling Reduced Checkout Service Throughput",
+          "similarity": 0.6646,
+          "distance": 0.3354
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-312",
+          "title": "Infinite Retry Loop Caused CPU Saturation in Order Processing Service",
+          "similarity": 0.6489,
+          "distance": 0.3511
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-116",
+          "title": "CPU Throttling Causing API Latency Spikes",
+          "similarity": 0.6378,
+          "distance": 0.3622
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-066",
+          "title": "Kubernetes Node Memory Pressure Evicting Critical Pods",
+          "similarity": 0.6002,
+          "distance": 0.3998
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-265",
+          "title": "Kubernetes Node NotReady",
+          "similarity": 0.5885,
+          "distance": 0.4115
+        }
+      ],
+      "retrieval_time_ms": 19.25
+    }
+  },
+  {
+    "case_id": "EV-047",
+    "baseline": {
+      "query": "Category: Deployment. Service: Database\nERROR app: Database error on INSERT INTO orders: ERROR 1366 (HY000): Incorrect integer value: '' for column order_status_code at row 1\nERROR app: Order creation failed for user 44821\nERROR app: Order creation failed for user 44822\nERROR app: Order creation failed for user 44823\nImpact: 100% of order creation requests failing. Started exactly at 10:00:00Z. Prior to 10:00: zero errors.\nEvent: Database schema migration ran at 09:59:00Z (migration-20240229-01): altered order_status_code column from VARCHAR(50) to INT NOT NULL. Application is still sending empty string '' for order_status_code (application code not updated to match new schema). Application deployment for the code change is scheduled for 10:30.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-213",
+          "title": "Deployment Database Migration Failure",
+          "similarity": 0.7666,
+          "distance": 0.2334
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-180",
+          "title": "Database Migration Incompatible with Previous App Version",
+          "similarity": 0.6814,
+          "distance": 0.3186
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-288",
+          "title": "Incompatible Database Schema Migration",
+          "similarity": 0.657,
+          "distance": 0.343
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-329",
+          "title": "StatefulSet Rolling Update Stalled Due to Failed Database Migration",
+          "similarity": 0.562,
+          "distance": 0.438
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-292",
+          "title": "Database Authentication Failure",
+          "similarity": 0.525,
+          "distance": 0.475
+        }
+      ],
+      "retrieval_time_ms": 32.91
+    },
+    "experiment_01": {
+      "query": "Category: Deployment\nService: Database",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-213",
+          "title": "Deployment Database Migration Failure",
+          "similarity": 0.5755,
+          "distance": 0.4245
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-288",
+          "title": "Incompatible Database Schema Migration",
+          "similarity": 0.524,
+          "distance": 0.476
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-211",
+          "title": "Deployment Artifact Missing",
+          "similarity": 0.4818,
+          "distance": 0.5182
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-210",
+          "title": "Configuration Drift After Deployment",
+          "similarity": 0.4582,
+          "distance": 0.5418
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-209",
+          "title": "Deployment Rollback Failure",
+          "similarity": 0.448,
+          "distance": 0.552
+        }
+      ],
+      "retrieval_time_ms": 11.92
+    }
+  },
+  {
+    "case_id": "EV-048",
+    "baseline": {
+      "query": "Signals: Access Denied. Components: CI/CD. Category: Authentication. Service: Request\nERROR app: Request to internal API https://api.internal.svc/data returned 200 OK with body: <html>403 Forbidden - Please authenticate at https://corp-proxy.example.com/login</html>\nERROR app: JSON parse error: unexpected character '<' at position 0\nERROR app: Failed to process data pipeline batch\nWARN network: HTTP proxy auto-configuration (PAC) file was updated at 12:55\nNetworking: The new PAC file routes all *.svc traffic through the corporate proxy instead of bypassing it. Prior PAC file excluded *.internal.svc from proxy. The corporate proxy requires authentication and intercepts the request, returning an HTML 403 page. The app receives HTTP 200 (the proxy's response) but with HTML content instead of JSON.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-158",
+          "title": "API Gateway CORS Misconfiguration Blocking Frontend",
+          "similarity": 0.47,
+          "distance": 0.53
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-236",
+          "title": "Gateway Authentication Plugin Failure",
+          "similarity": 0.4653,
+          "distance": 0.5347
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-060",
+          "title": "Istio mTLS Failures Across Mesh After Certificate Rotation Misconfiguration",
+          "similarity": 0.4557,
+          "distance": 0.5443
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-089",
+          "title": "Istio Sidecar Injection Failure Breaking mTLS Between Services",
+          "similarity": 0.451,
+          "distance": 0.549
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-352",
+          "title": "Expired TLS Certificate on API Gateway Interrupted Secure Client Connections",
+          "similarity": 0.4407,
+          "distance": 0.5593
+        }
+      ],
+      "retrieval_time_ms": 33.93
+    },
+    "experiment_01": {
+      "query": "Error signals: Access Denied\nAffected components: CI/CD\nCategory: Authentication\nService: Request\nDiagnostic evidence: 2024-03-01T13:00:00Z ERROR app: Request to internal API https://api.internal.svc/data returned 200 OK with body: <html>403 Forbidden - Please authenticate at https://corp-proxy.example.com/login</html>",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-236",
+          "title": "Gateway Authentication Plugin Failure",
+          "similarity": 0.553,
+          "distance": 0.447
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-245",
+          "title": "Credential Validation Failure",
+          "similarity": 0.542,
+          "distance": 0.458
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-351",
+          "title": "Invalid JWT Validation Policy Rejected Legitimate API Requests",
+          "similarity": 0.4942,
+          "distance": 0.5058
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-215",
+          "title": "Redis Authentication Configuration Error",
+          "similarity": 0.4873,
+          "distance": 0.5127
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-158",
+          "title": "API Gateway CORS Misconfiguration Blocking Frontend",
+          "similarity": 0.4864,
+          "distance": 0.5136
+        }
+      ],
+      "retrieval_time_ms": 19.06
+    }
+  },
+  {
+    "case_id": "EV-049",
+    "baseline": {
+      "query": "Components: MySQL. Category: Database. Service: Increased\nINFO ops: Starting planned database maintenance - minor version upgrade MySQL 8.0.32 to 8.0.36\nINFO mysql: Upgrade complete. MySQL 8.0.36 running.\nWARN app: Increased error rate on report generation: 15%\nERROR app: Query failed: Expression #3 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'db.orders.created_at' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by\nNote: MySQL 8.0.36 enables ONLY_FULL_GROUP_BY by default. This was not enabled in 8.0.32 on this instance (sql_mode was custom-configured without it). The upgrade reset sql_mode to defaults, re-enabling ONLY_FULL_GROUP_BY. The query worked for years because the custom sql_mode allowed non-deterministic GROUP BY.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-039",
+          "title": "Order Processing Delays Due to MySQL Deadlock Storm During Peak Traffic",
+          "similarity": 0.3949,
+          "distance": 0.6051
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-049",
+          "title": "PostgreSQL Table Bloat From Long-Running Transaction Blocks Vacuum",
+          "similarity": 0.3783,
+          "distance": 0.6217
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-293",
+          "title": "Missing Database Index Causing Slow Queries",
+          "similarity": 0.3706,
+          "distance": 0.6294
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-101",
+          "title": "MySQL Deadlock Cascade in Order Processing",
+          "similarity": 0.3649,
+          "distance": 0.6351
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-153",
+          "title": "Permission Escalation Bug in Role Assignment",
+          "similarity": 0.3597,
+          "distance": 0.6403
+        }
+      ],
+      "retrieval_time_ms": 39.93
+    },
+    "experiment_01": {
+      "query": "Affected components: MySQL\nCategory: Database\nService: Increased\nDiagnostic evidence: 2024-03-02T08:05:30Z WARN app: Increased error rate on report generation: 15%",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-293",
+          "title": "Missing Database Index Causing Slow Queries",
+          "similarity": 0.64,
+          "distance": 0.36
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-275",
+          "title": "CPU Saturation from Expensive Report Generation",
+          "similarity": 0.5868,
+          "distance": 0.4132
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-287",
+          "title": "Database Index Corruption",
+          "similarity": 0.5614,
+          "distance": 0.4386
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-113",
+          "title": "Memory Spike from Unbounded Query Result Set",
+          "similarity": 0.5165,
+          "distance": 0.4835
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-110",
+          "title": "Buffer Cache Growth Slowing Application Server",
+          "similarity": 0.5005,
+          "distance": 0.4995
+        }
+      ],
+      "retrieval_time_ms": 14.3
+    }
+  },
+  {
+    "case_id": "EV-050",
+    "baseline": {
+      "query": "Signals: Bad Gateway / Unavailable. Components: Kubernetes. Category: Kubernetes\nCRIT PagerDuty: Multiple contradictory alerts\nCRIT: api-service pod count: desired=10 ready=10 (all healthy)\nCRIT: api-service error rate: 0.1% (well below threshold)\nCRIT: api-service p99 latency: 180ms (below 300ms threshold)\nCRIT: 14 customer complaints about intermittent errors (support ticket batch)\nERROR: 3 customer-submitted error screenshots show HTTP 503 with Cloudflare error page (Cloudflare ray ID visible)\nINFO: Internal synthetic monitor: all checks passing\nNote: Internal monitoring polls api.internal.example.com (bypasses Cloudflare). Customer traffic goes through api.example.com (via Cloudflare). No Cloudflare status page incident declared. Cloudflare logs not yet ingested.",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.6718,
+          "distance": 0.3282
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-374",
+          "title": "Kubernetes Rolling Update Stalled Due to Readiness Probe Failures",
+          "similarity": 0.6514,
+          "distance": 0.3486
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-260",
+          "title": "Kubernetes Ingress Routing Failure",
+          "similarity": 0.6327,
+          "distance": 0.3673
+        },
+        {
+          "rank": 4,
+          "incident_id": "CUR-006",
+          "title": "NGINX Ingress 502 Bad Gateway After Backend Pod Rotation",
+          "similarity": 0.6271,
+          "distance": 0.3729
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-356",
+          "title": "API Gateway Memory Leak Caused Progressive Traffic Disruption",
+          "similarity": 0.6037,
+          "distance": 0.3963
+        }
+      ],
+      "retrieval_time_ms": 32.51
+    },
+    "experiment_01": {
+      "query": "Error signals: Bad Gateway / Unavailable\nAffected components: Kubernetes\nCategory: Kubernetes\nDiagnostic evidence: 2024-03-03T16:30:00Z CRIT: api-service error rate: 0.1% (well below threshold) | 2024-03-03T16:30:00Z CRIT: api-service p99 latency: 180ms (below 300ms threshold) | 2024-03-03T16:30:01Z ERROR: 3 customer-submitted error screenshots show HTTP 503 with Cloudflare error page (Cloudflare ray ID visible)",
+      "retrieved_count": 5,
+      "retrieved": [
+        {
+          "rank": 1,
+          "incident_id": "CUR-006",
+          "title": "NGINX Ingress 502 Bad Gateway After Backend Pod Rotation",
+          "similarity": 0.6602,
+          "distance": 0.3398
+        },
+        {
+          "rank": 2,
+          "incident_id": "INC-260",
+          "title": "Kubernetes Ingress Routing Failure",
+          "similarity": 0.638,
+          "distance": 0.362
+        },
+        {
+          "rank": 3,
+          "incident_id": "INC-323",
+          "title": "Readiness Probe Misconfiguration Removed Healthy Pods from Service",
+          "similarity": 0.6202,
+          "distance": 0.3798
+        },
+        {
+          "rank": 4,
+          "incident_id": "INC-353",
+          "title": "Circuit Breaker Misconfiguration Caused Unnecessary Upstream Request Failures",
+          "similarity": 0.6091,
+          "distance": 0.3909
+        },
+        {
+          "rank": 5,
+          "incident_id": "INC-356",
+          "title": "API Gateway Memory Leak Caused Progressive Traffic Disruption",
+          "similarity": 0.6041,
+          "distance": 0.3959
+        }
+      ],
+      "retrieval_time_ms": 24.82
+    }
+  }
+]
